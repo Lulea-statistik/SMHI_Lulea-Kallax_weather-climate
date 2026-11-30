@@ -2149,7 +2149,21 @@ function buildSeaIceMissingTail(timeline,field){
   return out;
 }
 
+function renderSeaIceSources(){
+  const dates=(DATA.sea_ice?.daily||[]).map(r=>String(r.date||'')).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+  const yr=d=>Number(d.slice(0,4))+(Date.parse(d+'T00:00:00Z')-Date.UTC(Number(d.slice(0,4)),0,1))/(Date.UTC(Number(d.slice(0,4))+1,0,1)-Date.UTC(Number(d.slice(0,4)),0,1));
+  const rows=[
+    {name:'SMHI – publicerad lokal statistik',range:dates.length?[yr(dates[0]),yr(dates.at(-1))]:null,period:dates.length?dates[0]+' – '+dates.at(-1):'Saknas',info:'Används: polygonbaserad statistik; kartarkiv hanteras separat.',color:'#245987'},
+    {name:'SMHI – historiska iskartor',range:[2003,new Date().getFullYear()+0.5],period:'2003 – framåt (översiktlig katalogtäckning)',info:'Under utredning: maskinläsbara polygoner ej verifierade.',color:'#8eb6d4'},
+    {name:'Copernicus – Baltic Sea Ice',range:[yr('1980-11-03'),yr('2026-05-10')],period:'1980-11-03 – 2026-05-10',info:'Planerad pilot: raster, nominellt 1 km; lokal jämförbarhet ej testad.',color:'#8eb6d4'},
+    {name:'SMHI – digitaliserade isunderlag',range:[1957,1957.5],period:'Från 1957; slutår ej verifierat',info:'Markör för startår, inte en verifierad tidsperiod. Maximal isutbredning i Östersjöområdet.',color:'#999999'}
+  ];
+  destroyChart('seaIceSources');
+  charts.seaIceSources=new Chart(el('seaIceSources'),{type:'bar',data:{labels:rows.map(r=>r.name),datasets:[{label:'Tidsomfång',data:rows.map(r=>r.range),backgroundColor:rows.map(r=>r.color),borderWidth:0}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>rows[c.dataIndex].period,afterLabel:c=>rows[c.dataIndex].info}}},scales:{x:{min:1950,max:Math.max(2030,new Date().getFullYear()+2),ticks:{stepSize:10},title:{display:true,text:'År'}},y:{ticks:{autoSkip:false}}}}});
+}
+
 function renderSeaIce(f){
+  renderSeaIceSources();
   const S=DATA.sea_ice||{};
   const seasonal=(S.seasonal||[])
     .filter(r=>r.start_year>=f.from&&r.start_year<=f.to)
