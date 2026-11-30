@@ -18,6 +18,8 @@ jobs:
           COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
         run: python scripts/pilot_copernicus_seaice.py
+      - name: Verify native grid and calculate local pilot statistics
+        run: python scripts/analyze_copernicus_seaice.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
