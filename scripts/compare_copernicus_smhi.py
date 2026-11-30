@@ -81,6 +81,7 @@ def compare():
                 # For thickness, compare only co-ice area with valid thickness in both sources.
                 tree=STRtree(geoms)
                 paired_area=smhi_sum=cop_sum=0.
+                duplicate_area=conflict_area=0.
                 for i in np.flatnonzero(valid&(a>0)&np.isfinite(b)&(b>=0)):
                     cell=polys[i].intersection(coverage)
                     parts=[]
@@ -89,18 +90,27 @@ def compare():
                         if value is None or not math.isfinite(float(value)) or float(value)<0: continue
                         g=cell.intersection(geoms[int(j)])
                         if g.area>0: parts.append((g,float(value)))
-                    summed=sum(g.area for g,v in parts)
-                    if not summed: continue
-                    union=unary_union([g for g,v in parts]).area
-                    if summed-union>max(1.,union*1e-6):
-                        raise ValueError(f"Overlapping SMHI thickness polygons {key}")
-                    paired_area+=summed
-                    smhi_sum+=sum(g.area*v for g,v in parts)
-                    cop_sum+=summed*float(b[i])
+                    # Merge identical thickness values; exclude only areas where values conflict.
+                    by_value={}
+                    for g,v in parts:
+                        by_value.setdefault(v,[]).append(g)
+                    groups=[(unary_union(gs),v) for v,gs in by_value.items()]
+                    total=unary_union([g for g,v in groups])
+                    conflicts=unary_union([g.intersection(h) for j,(g,v) in enumerate(groups) for h,u in groups[j+1:] if g.intersects(h)])
+                    duplicate_area+=max(0.,sum(g.area for g,v in parts)-total.area)
+                    conflict_area+=conflicts.area
+                    for g,v in groups:
+                        clean=g.difference(conflicts)
+                        area=clean.area
+                        paired_area+=area
+                        smhi_sum+=area*v
+                        cop_sum+=area*float(b[i])
                 row={"date":key,"year":year,"common_area_km2":common/1e6,"common_coverage_pct":ratio(common,sea.area),
                      "smhi_ice_presence_pct":ratio(smhi_ice,common),
                      "copernicus_mean_concentration_pct":float(np.sum(areas[valid]*a[valid])/common),
                      "paired_thickness_area_km2":paired_area/1e6,
+                     "smhi_thickness_overlap_excess_km2":duplicate_area/1e6,
+                     "smhi_conflicting_thickness_excluded_km2":conflict_area/1e6,
                      "smhi_paired_mean_thickness_cm":smhi_sum/paired_area if paired_area else None,
                      "copernicus_paired_mean_thickness_cm":cop_sum/paired_area if paired_area else None}
                 for threshold in THRESHOLDS:
