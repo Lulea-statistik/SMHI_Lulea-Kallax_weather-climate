@@ -5,7 +5,8 @@ import math
 from pathlib import Path
 import numpy as np
 import xarray as xr
-from shapely.geometry import box, shape, mapping
+from shapely.geometry import box, shape, mapping, Polygon
+from shapely import make_valid
 from shapely.ops import transform, unary_union
 from shapely.strtree import STRtree
 from pyproj import Transformer
@@ -18,6 +19,25 @@ THRESHOLDS = (0,10,15,30)
 TO_AREA = Transformer.from_crs(SOURCE,AREA,always_xy=True).transform
 TO_NATIVE = Transformer.from_crs(AREA,SOURCE,always_xy=True).transform
 
+def polygonal(g):
+    # Drop only zero-area components, never simplify polygon boundaries.
+    if g.is_empty:
+        return Polygon()
+    if not g.is_valid:
+        g=make_valid(g)
+    if g.geom_type in ("Polygon","MultiPolygon"):
+        return g
+    if hasattr(g,"geoms"):
+        parts=[polygonal(p) for p in g.geoms]
+        parts=[p for p in parts if not p.is_empty]
+        return unary_union(parts) if parts else Polygon()
+    return Polygon()
+
+def area_intersection(a,b):
+    if a.is_empty or b.is_empty:
+        return Polygon()
+    return polygonal(a.intersection(b))
+
 def cells(ds, sea):
     lon,lat,xe,ye=verify_grid(ds)
     native=transform(TO_NATIVE,sea)
@@ -26,7 +46,7 @@ def cells(ds, sea):
         for j in range(len(lon)):
             g=box(min(xe[j:j+2]),min(ye[i:i+2]),max(xe[j:j+2]),max(ye[i:i+2])).intersection(native)
             if not g.is_empty and g.area>0:
-                indices.append((i,j)); polygons.append(transform(TO_AREA,g))
+                indices.append((i,j)); polygons.append(polygonal(transform(TO_AREA,g)))
     return np.array(indices),polygons
 
 def write_csv(path, rows):
@@ -68,39 +88,42 @@ def compare():
                 features=fc["features"]
                 if any(f["properties"].get("source_date")!=key for f in features):
                     raise ValueError(f"Mixed dates {key}")
-                coverage=unary_union([transform(TO_AREA,shape(f["geometry"])) for f in features if f["properties"]["kind"]=="smhi_analysis"])
+                print("COMPARE_DATE",key,flush=True)
+                coverage=polygonal(unary_union([polygonal(transform(TO_AREA,shape(f["geometry"]))) for f in features if f["properties"]["kind"]=="smhi_analysis"]))
                 if coverage.is_empty: raise ValueError(f"No SMHI coverage {key}")
                 ice_features=[f for f in features if f["properties"]["kind"]=="ice"]
-                geoms=[transform(TO_AREA,shape(f["geometry"])) for f in ice_features]
-                ice=unary_union(geoms)
-                areas=np.array([g.intersection(coverage).area if v else 0. for g,v in zip(polys,valid)])
+                geoms=[polygonal(transform(TO_AREA,shape(f["geometry"]))) for f in ice_features]
+                ice=polygonal(unary_union(geoms)) if geoms else Polygon()
+                areas=np.array([area_intersection(g,coverage).area if v else 0. for g,v in zip(polys,valid)])
                 common=float(areas.sum())
                 if common<=0: raise ValueError(f"No common coverage {key}")
-                common_geom=unary_union([g.intersection(coverage) for g,v in zip(polys,valid) if v])
-                smhi_ice=ice.intersection(common_geom).area
+                common_geom=polygonal(unary_union([area_intersection(g,coverage) for g,v in zip(polys,valid) if v]))
+                smhi_ice=area_intersection(ice,common_geom).area
                 # For thickness, compare only co-ice area with valid thickness in both sources.
                 tree=STRtree(geoms)
                 paired_area=smhi_sum=cop_sum=0.
                 duplicate_area=conflict_area=0.
                 for i in np.flatnonzero(valid&(a>0)&np.isfinite(b)&(b>=0)):
-                    cell=polys[i].intersection(coverage)
+                    cell=area_intersection(polys[i],coverage)
                     parts=[]
                     for j in tree.query(cell,predicate="intersects"):
                         value=ice_features[int(j)]["properties"].get("mean_thickness_cm")
                         if value is None or not math.isfinite(float(value)) or float(value)<0: continue
-                        g=cell.intersection(geoms[int(j)])
+                        g=area_intersection(cell,geoms[int(j)])
                         if g.area>0: parts.append((g,float(value)))
+                    if not parts:
+                        continue
                     # Merge identical thickness values; exclude only areas where values conflict.
                     by_value={}
                     for g,v in parts:
                         by_value.setdefault(v,[]).append(g)
                     groups=[(unary_union(gs),v) for v,gs in by_value.items()]
                     total=unary_union([g for g,v in groups])
-                    conflicts=unary_union([g.intersection(h) for j,(g,v) in enumerate(groups) for h,u in groups[j+1:] if g.intersects(h)])
+                    conflicts=unary_union([area_intersection(g,h) for j,(g,v) in enumerate(groups) for h,u in groups[j+1:] if g.intersects(h)])
                     duplicate_area+=max(0.,sum(g.area for g,v in parts)-total.area)
                     conflict_area+=conflicts.area
                     for g,v in groups:
-                        clean=g.difference(conflicts)
+                        clean=g if conflicts.is_empty else polygonal(g.difference(conflicts))
                         area=clean.area
                         paired_area+=area
                         smhi_sum+=area*v
