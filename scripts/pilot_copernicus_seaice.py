@@ -19,6 +19,16 @@ WINDOWS = {"1981": ("1981-02-01","1981-03-01"),
            "2018": ("2018-02-01","2018-03-01"),
            "2024": ("2024-02-01","2024-03-01")}
 
+# Optional single-season run keeps download and geometry work bounded.
+SEASON = os.environ.get("COPERNICUS_SEASON", "").strip()
+if SEASON:
+    start_year = int(SEASON)
+    if start_year not in range(2017, 2026):
+        raise ValueError("Choose a season start year 2017-2025")
+    WINDOWS = {SEASON: (f"{start_year}-10-01",
+                         min(f"{start_year+1}-06-06", "2026-05-10"))}
+    OUT = OUT / SEASON
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     if not all(os.environ.get("COPERNICUSMARINE_SERVICE_"+k) for k in ("USERNAME","PASSWORD")):

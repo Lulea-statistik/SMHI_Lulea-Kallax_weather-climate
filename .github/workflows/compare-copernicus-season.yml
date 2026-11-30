@@ -1,0 +1,46 @@
+name: Compare full Copernicus and SMHI ice season
+on:
+  workflow_dispatch:
+    inputs:
+      season:
+        description: Season start year (2017 = 2017/18)
+        type: choice
+        required: true
+        default: '2023'
+        options:
+          - '2017'
+          - '2018'
+          - '2019'
+          - '2020'
+          - '2021'
+          - '2022'
+          - '2023'
+          - '2024'
+          - '2025'
+permissions:
+  contents: read
+jobs:
+  comparison:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      COPERNICUS_SEASON: ${{ inputs.season }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt copernicusmarine xarray netCDF4
+      - name: Download season
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: python scripts/pilot_copernicus_seaice.py
+      - name: Compare shared area by season phase
+        run: python scripts/compare_copernicus_smhi.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: copernicus-season-${{ inputs.season }}
+          path: audit-output/copernicus/
+          if-no-files-found: warn
