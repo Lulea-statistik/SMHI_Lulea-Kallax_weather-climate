@@ -12,7 +12,7 @@ from pyproj import Transformer
 from fetch_seaice import ROOT, load_lulea_sea_3006, season_label
 from datetime import date
 from analyze_copernicus_seaice import verify_grid, SOURCE, AREA
-from pilot_copernicus_seaice import OUT
+from pilot_copernicus_seaice import OUT, SEASON
 
 THRESHOLDS = (0,10,15,30)
 TO_AREA = Transformer.from_crs(SOURCE,AREA,always_xy=True).transform
@@ -41,7 +41,7 @@ def ratio(n,d):
 def compare():
     sea=load_lulea_sea_3006()
     rows=[]; skipped=[]; masks=[]; summaries={}
-    for year in ("2018","2024"):
+    for year in ([SEASON] if SEASON else ["2018","2024"]):
         with xr.open_dataset(OUT/f"concentration-{year}.nc",decode_coords="all") as c, xr.open_dataset(OUT/f"thickness-{year}.nc",decode_coords="all") as t:
             verify_grid(t)
             for k in ("longitude","latitude","time"):
@@ -105,7 +105,9 @@ def compare():
                         paired_area+=area
                         smhi_sum+=area*v
                         cop_sum+=area*float(b[i])
-                row={"date":key,"year":year,"common_area_km2":common/1e6,"common_coverage_pct":ratio(common,sea.area),
+                month=int(key[5:7])
+                phase="freeze_up" if month in (10,11,12) else "midwinter" if month in (1,2,3) else "melt"
+                row={"date":key,"year":year,"season":label,"phase":phase,"common_area_km2":common/1e6,"common_coverage_pct":ratio(common,sea.area),
                      "smhi_ice_presence_pct":ratio(smhi_ice,common),
                      "copernicus_mean_concentration_pct":float(np.sum(areas[valid]*a[valid])/common),
                      "paired_thickness_area_km2":paired_area/1e6,
@@ -126,8 +128,11 @@ def compare():
     write_csv(OUT/"paired-daily.csv",rows)
     (OUT/"paired-skipped.json").write_text(json.dumps(skipped,indent=2))
     (OUT/"coverage-mask.geojson").write_text(json.dumps({"type":"FeatureCollection","features":masks}))
-    for year in ("2018","2024","all"):
-        subset=[r for r in rows if year=="all" or r["year"]==year]
+    groups={y:[r for r in rows if r["year"]==y] for y in sorted({r["year"] for r in rows})}
+    groups["all"]=rows
+    for phase in ("freeze_up","midwinter","melt"):
+        groups[phase]=[r for r in rows if r["phase"]==phase]
+    for year,subset in groups.items():
         metrics={}
         pairs=[("smhi_ice_presence_pct",f"copernicus_presence_{k}_pct") for k in THRESHOLDS]+[("smhi_paired_mean_thickness_cm","copernicus_paired_mean_thickness_cm")]
         for x,y in pairs:
@@ -137,6 +142,15 @@ def compare():
             metrics[y]={"n":len(p),"bias":float(diff.mean()),"mae":float(abs(diff).mean()),"rmse":float(np.sqrt(np.mean(diff**2))),"correlation":float(np.corrcoef(p.T)[0,1]) if len(p)>1 and np.ptp(p[:,0])>1e-9 and np.ptp(p[:,1])>1e-9 else None}
         summaries[year]=metrics
     (OUT/"comparison-summary.json").write_text(json.dumps(summaries,indent=2,allow_nan=False))
+    # First/last matched dates above a shared threshold, not exact onset/end.
+    timing={}
+    for column in ["smhi_ice_presence_pct"]+[f"copernicus_presence_{k}_pct" for k in THRESHOLDS]:
+        timing[column]={}
+        for level in (1,10,50,90):
+            hits=[r["date"] for r in rows if r[column] is not None and r[column]>=level]
+            timing[column][str(level)]={"first":min(hits) if hits else None,"last":max(hits) if hits else None,"matched_days_above":len(hits)}
+    (OUT/"matched-season-timing.json").write_text(json.dumps(timing,indent=2))
+    print("MATCHED_TIMING",json.dumps(timing),flush=True)
     print("PAIRED_SUMMARY",json.dumps(summaries,allow_nan=False),flush=True)
     print("MASK_AREAS",json.dumps([f["properties"] for f in masks]),flush=True)
     print("SKIPPED",json.dumps(skipped),flush=True)
