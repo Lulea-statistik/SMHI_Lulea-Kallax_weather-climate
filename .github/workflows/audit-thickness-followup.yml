@@ -1,0 +1,48 @@
+name: Audit BASIS class correction and Copernicus thickness gaps
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  classes:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: basis-thickness-classes
+          run-id: 46638332524
+          github-token: ${{ github.token }}
+          path: inputs/classes
+      - run: python scripts/compare_basis_class_values.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: basis-class-correction
+          path: audit-output/thickness-followup/
+  gaps:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt copernicusmarine xarray netCDF4 "shapely>=2.0"
+      - name: Audit missing thickness on ice
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: python scripts/audit_copernicus_thickness_gaps.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: copernicus-thickness-gaps
+          path: |
+            audit-output/thickness-gaps/*.csv
+            audit-output/thickness-gaps/*.json
+            audit-output/thickness-gaps/*.geojson
+          if-no-files-found: warn
