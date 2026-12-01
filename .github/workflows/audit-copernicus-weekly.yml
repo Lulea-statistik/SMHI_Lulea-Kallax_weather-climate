@@ -1,0 +1,58 @@
+name: Audit Copernicus weekly observation cadence
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  weekly:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          name: basis-eight-season-comparison
+          run-id: 46619185090
+          github-token: ${{ github.token }}
+          path: inputs/concentration
+      - uses: actions/download-artifact@v4
+        with:
+          name: basis-thickness-eight
+          run-id: 46625021443
+          github-token: ${{ github.token }}
+          path: inputs/thickness
+      - run: python scripts/test_copernicus_weekly_sampling.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: copernicus-weekly-sensitivity
+          path: audit-output/copernicus-weekly/
+  inventory:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt copernicusmarine xarray netCDF4 "shapely>=2.0"
+      - name: Inventory historical delivery dates
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: python scripts/inventory_copernicus_weekly.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: copernicus-weekly-inventory
+          path: audit-output/copernicus-weekly/*.json
+          if-no-files-found: warn
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: copernicus-weekly-inventory-dates
+          path: audit-output/copernicus-weekly/*.csv
+          if-no-files-found: warn
