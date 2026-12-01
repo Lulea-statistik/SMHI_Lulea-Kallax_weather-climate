@@ -48,28 +48,75 @@ with xr.open_dataset(path,decode_coords="all") as ds:
         if abs(fw.sum()/area(full[cid])-1)>.001 or abs(lw.sum()/area(local[cid])-1)>.001:
             raise ValueError(f"Geometry partition mismatch {cid}")
         weights.append((cid,ix,fw,lw))
-    cell_rows=[]
+    # Compute coverage on every downloaded date, including fully missing dates.
+    values=np.asarray(ds.ice_concentration.transpose("time","latitude","longitude").values,dtype=float)
+    valid=np.isfinite(values)&(values>=0)&(values<=100)
+    active=valid.any(axis=(1,2))
+    if not active.any(): raise ValueError("No dates with valid concentration in downloaded region")
+    ever=valid[active].any(axis=0)
+    always=valid[active].all(axis=0)
+    fixed_area=0.; ever_area=0.; total_grid_area=0.
+    coverage_cells=[]; features=[]
+    from shapely.geometry import mapping
+    for cid,ix,fw,lw in weights:
+        ij=(ix[:,0],ix[:,1])
+        e=ever[ij]; f=always[ij]
+        fixed_area+=float(lw[f].sum());ever_area+=float(lw[e].sum());total_grid_area+=float(lw.sum())
+        coverage_cells.append({"cell":cid,"local_grid_km2":float(lw.sum()),"always_valid_km2":float(lw[f].sum()),"ever_valid_km2":float(lw[e].sum())})
+        for name,mask in (("always_valid",f),("intermittent",e&~f),("never_valid",~e)):
+            parts=[]
+            for (i,j),w in zip(ix[mask],lw[mask]):
+                if w<=0: continue
+                g=box(min(xe[j:j+2]),min(ye[i:i+2]),max(xe[j:j+2]),max(ye[i:i+2])).intersection(local[cid])
+                if not g.is_empty: parts.append(g)
+            if parts:
+                features.append({"type":"Feature","geometry":mapping(unary_union(parts)),"properties":{"cell":cid,"kind":name,"area_km2":float(lw[mask].sum())}})
+    if fixed_area<=0: raise ValueError("No constant valid municipal analysis area")
+    coverage={"downloaded_dates":len(values),"dates_with_regional_values":int(active.sum()),
+              "dates_without_regional_values":[str(t)[:10] for t,v in zip(ds.time.values,active) if not v],
+              "municipal_sea_km2":report["municipal_sea_km2"],"historically_observed_basis_overlap_km2":total_grid_area,
+              "always_valid_km2":fixed_area,"ever_valid_km2":ever_area,
+              "intermittent_km2":ever_area-fixed_area,"never_valid_km2":total_grid_area-ever_area,
+              "excluded_historical_cell_km2":report["municipal_sea_km2"]-total_grid_area,
+              "always_valid_pct_municipal":100*fixed_area/report["municipal_sea_km2"],"cells":coverage_cells,
+              "definition":"Always valid on every date with any regional valid value; fully missing regional dates excluded and explicitly listed. Never valid is not proof of land."}
+    (OUT/"coverage-audit.json").write_text(json.dumps(coverage,indent=2,allow_nan=False))
+    (OUT/"coverage-mask.geojson").write_text(json.dumps({"type":"FeatureCollection","features":features},allow_nan=False))
+    cell_rows=[]; fixed_rows=[]; coverage_rows=[]
     for n,t in enumerate(ds.time.values):
-        a=ds.ice_concentration.isel(time=n).transpose("latitude","longitude").values
-        native_sum=coarse_sum=covered=0.
+        date=str(t)[:10];a=values[n];native_sum=coarse_sum=covered=0.
+        fixed_native=fixed_coarse=fixed_covered=0.
         for cid,ix,fw,lw in weights:
-            v=a[ix[:,0],ix[:,1]]
-            ok=np.isfinite(v)&(v>=0)&(v<=100)
+            ij=(ix[:,0],ix[:,1]);v=a[ij];ok=valid[n][ij];stable=always[ij]
             fa=float(fw[ok].sum());la=float(lw[ok].sum())
-            if not fa or not la: continue
-            regional=float(np.dot(fw[ok],v[ok])/fa)
-            municipal=float(np.dot(lw[ok],v[ok])/la)
-            native_sum+=municipal*la;coarse_sum+=regional*la;covered+=la
-            cell_rows.append(dict(date=str(t)[:10],cell=cid,native_pct=municipal,coarse_pct=regional,valid_local_km2=la,valid_full_cell_km2=fa))
+            if fa and la:
+                regional=float(np.dot(fw[ok],v[ok])/fa)
+                municipal=float(np.dot(lw[ok],v[ok])/la)
+                native_sum+=municipal*la;coarse_sum+=regional*la;covered+=la
+                cell_rows.append(dict(date=date,cell=cid,native_pct=municipal,coarse_pct=regional,valid_local_km2=la,valid_full_cell_km2=fa))
+            # Fix BOTH the regional aggregation footprint and the municipal denominator.
+            sf=float(fw[stable].sum());sl=float(lw[stable].sum())
+            if active[n] and sf and sl:
+                if not ok[stable].all(): raise ValueError("Constant mask invariant failed")
+                regional_fixed=float(np.dot(fw[stable],v[stable])/sf)
+                local_fixed=float(np.dot(lw[stable],v[stable])/sl)
+                fixed_native+=local_fixed*sl;fixed_coarse+=regional_fixed*sl;fixed_covered+=sl
+        coverage_rows.append(dict(date=date,valid_km2=covered,coverage_pct=100*covered/report["municipal_sea_km2"],regional_data=bool(active[n])))
         if covered:
-            rows.append(dict(date=str(t)[:10],native_pct=native_sum/covered,coarse_pct=coarse_sum/covered,
+            rows.append(dict(date=date,native_pct=native_sum/covered,coarse_pct=coarse_sum/covered,
                 difference_pp=(coarse_sum-native_sum)/covered,native_ice_km2=native_sum/100,coarse_ice_km2=coarse_sum/100,
                 common_valid_km2=covered,coverage_pct=100*covered/report["municipal_sea_km2"]))
+        if active[n]:
+            if abs(fixed_covered-fixed_area)>1e-6: raise ValueError("Constant denominator changed")
+            fixed_rows.append(dict(date=date,native_pct=fixed_native/fixed_area,coarse_pct=fixed_coarse/fixed_area,
+                difference_pp=(fixed_coarse-fixed_native)/fixed_area,native_ice_km2=fixed_native/100,coarse_ice_km2=fixed_coarse/100,
+                common_valid_km2=fixed_area,coverage_pct=100*fixed_area/report["municipal_sea_km2"]))
 if not rows: raise ValueError("No paired observations")
 def write(name,data):
     with (OUT/name).open("w",newline="",encoding="utf-8") as f:
         w=csv.DictWriter(f,fieldnames=list(data[0]));w.writeheader();w.writerows(data)
 write("paired-daily.csv",rows);write("paired-cells.csv",cell_rows)
+write("fixed-area-daily.csv",fixed_rows);write("daily-coverage.csv",coverage_rows)
 def stats(rs):
     if not rs:return {"n":0}
     d=np.array([r["difference_pp"] for r in rs])
@@ -82,5 +129,16 @@ for k in ("native_pct","coarse_pct"):
     for threshold in (10,50,90):
         hits=[r["date"] for r in rows if r["coverage_pct"]>=95 and r[k]>=threshold]
         summary["timing"][k][str(threshold)]={"first":min(hits) if hits else None,"last":max(hits) if hits else None,"observed_days":len(hits)}
+summary["coverage_audit"]=coverage
+summary["fixed_area"]=stats(fixed_rows)
+summary["fixed_area_phases"]={}
+for name,months in [("freeze_up",(10,11,12)),("midwinter",(1,2,3)),("melt",(4,5,6))]:
+    summary["fixed_area_phases"][name]=stats([r for r in fixed_rows if int(r["date"][5:7]) in months])
+summary["fixed_area_timing"]={}
+for k in ("native_pct","coarse_pct"):
+    summary["fixed_area_timing"][k]={}
+    for threshold in (10,50,90):
+        hits=[r["date"] for r in fixed_rows if r[k]>=threshold]
+        summary["fixed_area_timing"][k][str(threshold)]={"first":min(hits) if hits else None,"last":max(hits) if hits else None,"observed_days":len(hits)}
 (OUT/"summary.json").write_text(json.dumps(summary,indent=2,allow_nan=False))
 print(json.dumps(summary,indent=2))
