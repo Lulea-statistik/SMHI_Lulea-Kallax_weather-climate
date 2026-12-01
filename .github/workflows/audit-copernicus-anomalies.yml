@@ -1,0 +1,26 @@
+name: Audit Copernicus anomalous ice dates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt copernicusmarine xarray netCDF4
+      - name: Audit original grids and archived SMHI polygons
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: python scripts/audit_copernicus_anomalies.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: copernicus-anomalous-dates
+          path: audit-output/copernicus-anomalies/
+          if-no-files-found: warn
