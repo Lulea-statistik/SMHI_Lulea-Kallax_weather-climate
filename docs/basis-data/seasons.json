@@ -1,0 +1,287 @@
+[
+  {
+    "season": 1960,
+    "first_date": "1960-11-25",
+    "last_date": "1961-05-16",
+    "observation_count": 49,
+    "median_gap_days": 4.0,
+    "max_gap_days": 7,
+    "peak_observed_date": "1961-01-10",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1961,
+    "first_date": "1961-12-12",
+    "last_date": "1962-05-22",
+    "observation_count": 45,
+    "median_gap_days": 4.0,
+    "max_gap_days": 7,
+    "peak_observed_date": "1962-01-16",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1962,
+    "first_date": "1962-12-04",
+    "last_date": "1963-05-17",
+    "observation_count": 45,
+    "median_gap_days": 4.0,
+    "max_gap_days": 7,
+    "peak_observed_date": "1963-01-08",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1963,
+    "first_date": "1963-11-14",
+    "last_date": "1964-05-21",
+    "observation_count": 55,
+    "median_gap_days": 3.5,
+    "max_gap_days": 4,
+    "peak_observed_date": "1964-02-20",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1964,
+    "first_date": "1964-11-27",
+    "last_date": "1965-05-21",
+    "observation_count": 50,
+    "median_gap_days": 4.0,
+    "max_gap_days": 7,
+    "peak_observed_date": "1964-12-29",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1965,
+    "first_date": "1965-11-11",
+    "last_date": "1966-05-30",
+    "observation_count": 58,
+    "median_gap_days": 4.0,
+    "max_gap_days": 4,
+    "peak_observed_date": "1966-01-06",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1966,
+    "first_date": "1966-12-06",
+    "last_date": "1967-05-26",
+    "observation_count": 51,
+    "median_gap_days": 3.0,
+    "max_gap_days": 4,
+    "peak_observed_date": "1967-01-13",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1967,
+    "first_date": "1967-11-20",
+    "last_date": "1968-05-27",
+    "observation_count": 55,
+    "median_gap_days": 3.5,
+    "max_gap_days": 4,
+    "peak_observed_date": "1968-01-04",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1968,
+    "first_date": "1968-10-30",
+    "last_date": "1969-06-03",
+    "observation_count": 62,
+    "median_gap_days": 4.0,
+    "max_gap_days": 6,
+    "peak_observed_date": "1969-01-14",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1969,
+    "first_date": "1969-11-24",
+    "last_date": "1970-06-01",
+    "observation_count": 54,
+    "median_gap_days": 3.0,
+    "max_gap_days": 7,
+    "peak_observed_date": "1970-01-09",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1970,
+    "first_date": "1970-11-09",
+    "last_date": "1971-06-01",
+    "observation_count": 57,
+    "median_gap_days": 4.0,
+    "max_gap_days": 7,
+    "peak_observed_date": "1971-01-04",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1971,
+    "first_date": "1971-10-28",
+    "last_date": "1972-05-23",
+    "observation_count": 60,
+    "median_gap_days": 4.0,
+    "max_gap_days": 5,
+    "peak_observed_date": "1971-12-30",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1972,
+    "first_date": "1972-11-02",
+    "last_date": "1973-05-14",
+    "observation_count": 55,
+    "median_gap_days": 4.0,
+    "max_gap_days": 7,
+    "peak_observed_date": "1973-02-12",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 99.46167721744084,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2680.3486217869654
+    }
+  },
+  {
+    "season": 1973,
+    "first_date": "1973-11-12",
+    "last_date": "1974-05-27",
+    "observation_count": 57,
+    "median_gap_days": 3.5,
+    "max_gap_days": 4,
+    "peak_observed_date": "1974-03-07",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 98.17391863567458,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2645.645386969342
+    }
+  },
+  {
+    "season": 1974,
+    "first_date": "1974-11-18",
+    "last_date": "1975-05-19",
+    "observation_count": 53,
+    "median_gap_days": 4.0,
+    "max_gap_days": 5,
+    "peak_observed_date": "1975-02-14",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1975,
+    "first_date": "1975-11-03",
+    "last_date": "1976-05-27",
+    "observation_count": 60,
+    "median_gap_days": 3.0,
+    "max_gap_days": 4,
+    "peak_observed_date": "1976-01-19",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1976,
+    "first_date": "1976-10-28",
+    "last_date": "1977-05-31",
+    "observation_count": 61,
+    "median_gap_days": 4.0,
+    "max_gap_days": 7,
+    "peak_observed_date": "1977-01-14",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1977,
+    "first_date": "1977-11-17",
+    "last_date": "1978-05-25",
+    "observation_count": 57,
+    "median_gap_days": 3.0,
+    "max_gap_days": 4,
+    "peak_observed_date": "1978-01-05",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  },
+  {
+    "season": 1978,
+    "first_date": "1978-11-16",
+    "last_date": "1979-06-04",
+    "observation_count": 58,
+    "median_gap_days": 4.0,
+    "max_gap_days": 5,
+    "peak_observed_date": "1978-12-25",
+    "peak_observed_concentration": {
+      "mean_over_valid_area": 100.0,
+      "valid_area_km2": 2694.8556436739436,
+      "coverage_pct": 99.89965811656415,
+      "estimated_ice_km2_over_valid_area": 2694.8556436739436
+    }
+  }
+]

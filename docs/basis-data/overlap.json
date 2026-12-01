@@ -1,0 +1,2872 @@
+{
+  "status": "provisional_timeseries_complete",
+  "source": "https://hdl.handle.net/10013/epic.43465.d001",
+  "doi": "10.1594/PANGAEA.832353",
+  "basis_crs": "unverified datum; provisional EPSG:4326",
+  "cell_geometry": "provisional midpoint edges: 0.5 x 0.25 degrees",
+  "area_crs": "EPSG:3035",
+  "cells": [
+    {
+      "id": "44_29",
+      "lat": 65.0,
+      "lon": 22.5,
+      "row": 44,
+      "column": 29,
+      "overlap_km2": 80.67246483211899,
+      "share_municipal_pct": 2.990568966121707,
+      "cell_km2": 657.4648361853627,
+      "coverage": {
+        "CONC": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "FAST": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "THICK": {
+          "valid": 825,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 40,
+              "total": 49
+            },
+            "1961": {
+              "valid": 42,
+              "total": 45
+            },
+            "1962": {
+              "valid": 42,
+              "total": 45
+            },
+            "1963": {
+              "valid": 35,
+              "total": 55
+            },
+            "1964": {
+              "valid": 44,
+              "total": 50
+            },
+            "1965": {
+              "valid": 50,
+              "total": 58
+            },
+            "1966": {
+              "valid": 50,
+              "total": 51
+            },
+            "1967": {
+              "valid": 17,
+              "total": 55
+            },
+            "1968": {
+              "valid": 61,
+              "total": 62
+            },
+            "1969": {
+              "valid": 46,
+              "total": 54
+            },
+            "1970": {
+              "valid": 46,
+              "total": 57
+            },
+            "1971": {
+              "valid": 47,
+              "total": 60
+            },
+            "1972": {
+              "valid": 41,
+              "total": 55
+            },
+            "1973": {
+              "valid": 32,
+              "total": 57
+            },
+            "1974": {
+              "valid": 47,
+              "total": 53
+            },
+            "1975": {
+              "valid": 39,
+              "total": 60
+            },
+            "1976": {
+              "valid": 56,
+              "total": 61
+            },
+            "1977": {
+              "valid": 41,
+              "total": 57
+            },
+            "1978": {
+              "valid": 49,
+              "total": 58
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "44_30",
+      "lat": 65.0,
+      "lon": 23.0,
+      "row": 44,
+      "column": 30,
+      "overlap_km2": 17.74804857708467,
+      "share_municipal_pct": 0.6579291136610705,
+      "cell_km2": 657.4648361853885,
+      "coverage": {
+        "CONC": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "FAST": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "THICK": {
+          "valid": 868,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 39,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 43,
+              "total": 45
+            },
+            "1963": {
+              "valid": 35,
+              "total": 55
+            },
+            "1964": {
+              "valid": 47,
+              "total": 50
+            },
+            "1965": {
+              "valid": 50,
+              "total": 58
+            },
+            "1966": {
+              "valid": 50,
+              "total": 51
+            },
+            "1967": {
+              "valid": 20,
+              "total": 55
+            },
+            "1968": {
+              "valid": 61,
+              "total": 62
+            },
+            "1969": {
+              "valid": 46,
+              "total": 54
+            },
+            "1970": {
+              "valid": 53,
+              "total": 57
+            },
+            "1971": {
+              "valid": 55,
+              "total": 60
+            },
+            "1972": {
+              "valid": 46,
+              "total": 55
+            },
+            "1973": {
+              "valid": 37,
+              "total": 57
+            },
+            "1974": {
+              "valid": 44,
+              "total": 53
+            },
+            "1975": {
+              "valid": 47,
+              "total": 60
+            },
+            "1976": {
+              "valid": 56,
+              "total": 61
+            },
+            "1977": {
+              "valid": 45,
+              "total": 57
+            },
+            "1978": {
+              "valid": 49,
+              "total": 58
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "45_28",
+      "lat": 65.25,
+      "lon": 22.0,
+      "row": 45,
+      "column": 28,
+      "overlap_km2": 162.36223520878397,
+      "share_municipal_pct": 6.018849961954095,
+      "cell_km2": 651.3357839940127,
+      "coverage": {
+        "CONC": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "FAST": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "THICK": {
+          "valid": 750,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 30,
+              "total": 49
+            },
+            "1961": {
+              "valid": 35,
+              "total": 45
+            },
+            "1962": {
+              "valid": 44,
+              "total": 45
+            },
+            "1963": {
+              "valid": 31,
+              "total": 55
+            },
+            "1964": {
+              "valid": 47,
+              "total": 50
+            },
+            "1965": {
+              "valid": 49,
+              "total": 58
+            },
+            "1966": {
+              "valid": 40,
+              "total": 51
+            },
+            "1967": {
+              "valid": 40,
+              "total": 55
+            },
+            "1968": {
+              "valid": 53,
+              "total": 62
+            },
+            "1969": {
+              "valid": 46,
+              "total": 54
+            },
+            "1970": {
+              "valid": 42,
+              "total": 57
+            },
+            "1971": {
+              "valid": 42,
+              "total": 60
+            },
+            "1972": {
+              "valid": 17,
+              "total": 55
+            },
+            "1973": {
+              "valid": 36,
+              "total": 57
+            },
+            "1974": {
+              "valid": 29,
+              "total": 53
+            },
+            "1975": {
+              "valid": 45,
+              "total": 60
+            },
+            "1976": {
+              "valid": 42,
+              "total": 61
+            },
+            "1977": {
+              "valid": 33,
+              "total": 57
+            },
+            "1978": {
+              "valid": 49,
+              "total": 58
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "45_29",
+      "lat": 65.25,
+      "lon": 22.5,
+      "row": 45,
+      "column": 29,
+      "overlap_km2": 628.8432106399841,
+      "share_municipal_pct": 23.311535035031298,
+      "cell_km2": 651.3357839940489,
+      "coverage": {
+        "CONC": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "FAST": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "THICK": {
+          "valid": 755,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 36,
+              "total": 49
+            },
+            "1961": {
+              "valid": 34,
+              "total": 45
+            },
+            "1962": {
+              "valid": 43,
+              "total": 45
+            },
+            "1963": {
+              "valid": 27,
+              "total": 55
+            },
+            "1964": {
+              "valid": 41,
+              "total": 50
+            },
+            "1965": {
+              "valid": 47,
+              "total": 58
+            },
+            "1966": {
+              "valid": 40,
+              "total": 51
+            },
+            "1967": {
+              "valid": 23,
+              "total": 55
+            },
+            "1968": {
+              "valid": 59,
+              "total": 62
+            },
+            "1969": {
+              "valid": 48,
+              "total": 54
+            },
+            "1970": {
+              "valid": 42,
+              "total": 57
+            },
+            "1971": {
+              "valid": 38,
+              "total": 60
+            },
+            "1972": {
+              "valid": 33,
+              "total": 55
+            },
+            "1973": {
+              "valid": 33,
+              "total": 57
+            },
+            "1974": {
+              "valid": 46,
+              "total": 53
+            },
+            "1975": {
+              "valid": 43,
+              "total": 60
+            },
+            "1976": {
+              "valid": 44,
+              "total": 61
+            },
+            "1977": {
+              "valid": 35,
+              "total": 57
+            },
+            "1978": {
+              "valid": 43,
+              "total": 58
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "45_30",
+      "lat": 65.25,
+      "lon": 23.0,
+      "row": 45,
+      "column": 30,
+      "overlap_km2": 406.7682435323019,
+      "share_municipal_pct": 15.079103979815589,
+      "cell_km2": 651.3357839940841,
+      "coverage": {
+        "CONC": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "FAST": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "THICK": {
+          "valid": 815,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 39,
+              "total": 49
+            },
+            "1961": {
+              "valid": 41,
+              "total": 45
+            },
+            "1962": {
+              "valid": 43,
+              "total": 45
+            },
+            "1963": {
+              "valid": 28,
+              "total": 55
+            },
+            "1964": {
+              "valid": 43,
+              "total": 50
+            },
+            "1965": {
+              "valid": 46,
+              "total": 58
+            },
+            "1966": {
+              "valid": 42,
+              "total": 51
+            },
+            "1967": {
+              "valid": 25,
+              "total": 55
+            },
+            "1968": {
+              "valid": 59,
+              "total": 62
+            },
+            "1969": {
+              "valid": 48,
+              "total": 54
+            },
+            "1970": {
+              "valid": 50,
+              "total": 57
+            },
+            "1971": {
+              "valid": 46,
+              "total": 60
+            },
+            "1972": {
+              "valid": 48,
+              "total": 55
+            },
+            "1973": {
+              "valid": 32,
+              "total": 57
+            },
+            "1974": {
+              "valid": 44,
+              "total": 53
+            },
+            "1975": {
+              "valid": 42,
+              "total": 60
+            },
+            "1976": {
+              "valid": 52,
+              "total": 61
+            },
+            "1977": {
+              "valid": 42,
+              "total": 57
+            },
+            "1978": {
+              "valid": 45,
+              "total": 58
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "46_28",
+      "lat": 65.5,
+      "lon": 22.0,
+      "row": 46,
+      "column": 28,
+      "overlap_km2": 214.2496483307274,
+      "share_municipal_pct": 7.942342540713628,
+      "cell_km2": 645.1935656769767,
+      "coverage": {
+        "CONC": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "FAST": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "THICK": {
+          "valid": 831,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 44,
+              "total": 49
+            },
+            "1961": {
+              "valid": 43,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 43,
+              "total": 55
+            },
+            "1964": {
+              "valid": 40,
+              "total": 50
+            },
+            "1965": {
+              "valid": 53,
+              "total": 58
+            },
+            "1966": {
+              "valid": 41,
+              "total": 51
+            },
+            "1967": {
+              "valid": 46,
+              "total": 55
+            },
+            "1968": {
+              "valid": 54,
+              "total": 62
+            },
+            "1969": {
+              "valid": 48,
+              "total": 54
+            },
+            "1970": {
+              "valid": 44,
+              "total": 57
+            },
+            "1971": {
+              "valid": 53,
+              "total": 60
+            },
+            "1972": {
+              "valid": 31,
+              "total": 55
+            },
+            "1973": {
+              "valid": 53,
+              "total": 57
+            },
+            "1974": {
+              "valid": 27,
+              "total": 53
+            },
+            "1975": {
+              "valid": 46,
+              "total": 60
+            },
+            "1976": {
+              "valid": 48,
+              "total": 61
+            },
+            "1977": {
+              "valid": 26,
+              "total": 57
+            },
+            "1978": {
+              "valid": 46,
+              "total": 58
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "46_29",
+      "lat": 65.5,
+      "lon": 22.5,
+      "row": 46,
+      "column": 29,
+      "overlap_km2": 509.5582785700582,
+      "share_municipal_pct": 18.889582430550718,
+      "cell_km2": 645.1935656770261,
+      "coverage": {
+        "CONC": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "FAST": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "THICK": {
+          "valid": 754,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 39,
+              "total": 49
+            },
+            "1961": {
+              "valid": 40,
+              "total": 45
+            },
+            "1962": {
+              "valid": 44,
+              "total": 45
+            },
+            "1963": {
+              "valid": 34,
+              "total": 55
+            },
+            "1964": {
+              "valid": 39,
+              "total": 50
+            },
+            "1965": {
+              "valid": 51,
+              "total": 58
+            },
+            "1966": {
+              "valid": 42,
+              "total": 51
+            },
+            "1967": {
+              "valid": 47,
+              "total": 55
+            },
+            "1968": {
+              "valid": 52,
+              "total": 62
+            },
+            "1969": {
+              "valid": 48,
+              "total": 54
+            },
+            "1970": {
+              "valid": 36,
+              "total": 57
+            },
+            "1971": {
+              "valid": 43,
+              "total": 60
+            },
+            "1972": {
+              "valid": 25,
+              "total": 55
+            },
+            "1973": {
+              "valid": 40,
+              "total": 57
+            },
+            "1974": {
+              "valid": 25,
+              "total": 53
+            },
+            "1975": {
+              "valid": 41,
+              "total": 60
+            },
+            "1976": {
+              "valid": 43,
+              "total": 61
+            },
+            "1977": {
+              "valid": 22,
+              "total": 57
+            },
+            "1978": {
+              "valid": 43,
+              "total": 58
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "46_30",
+      "lat": 65.5,
+      "lon": 23.0,
+      "row": 46,
+      "column": 30,
+      "overlap_km2": 290.1404377395572,
+      "share_municipal_pct": 10.755652386803316,
+      "cell_km2": 645.193565677076,
+      "coverage": {
+        "CONC": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "FAST": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "THICK": {
+          "valid": 738,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 31,
+              "total": 49
+            },
+            "1961": {
+              "valid": 37,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 29,
+              "total": 55
+            },
+            "1964": {
+              "valid": 38,
+              "total": 50
+            },
+            "1965": {
+              "valid": 53,
+              "total": 58
+            },
+            "1966": {
+              "valid": 39,
+              "total": 51
+            },
+            "1967": {
+              "valid": 44,
+              "total": 55
+            },
+            "1968": {
+              "valid": 46,
+              "total": 62
+            },
+            "1969": {
+              "valid": 49,
+              "total": 54
+            },
+            "1970": {
+              "valid": 38,
+              "total": 57
+            },
+            "1971": {
+              "valid": 36,
+              "total": 60
+            },
+            "1972": {
+              "valid": 27,
+              "total": 55
+            },
+            "1973": {
+              "valid": 34,
+              "total": 57
+            },
+            "1974": {
+              "valid": 33,
+              "total": 53
+            },
+            "1975": {
+              "valid": 43,
+              "total": 60
+            },
+            "1976": {
+              "valid": 45,
+              "total": 61
+            },
+            "1977": {
+              "valid": 29,
+              "total": 57
+            },
+            "1978": {
+              "valid": 42,
+              "total": 58
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "47_28",
+      "lat": 65.75,
+      "lon": 22.0,
+      "row": 47,
+      "column": 28,
+      "overlap_km2": 2.70678334813863,
+      "share_municipal_pct": 0.10034182413793705,
+      "cell_km2": 639.0383009745088,
+      "coverage": {
+        "CONC": {
+          "valid": 0,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 0,
+              "total": 49
+            },
+            "1961": {
+              "valid": 0,
+              "total": 45
+            },
+            "1962": {
+              "valid": 0,
+              "total": 45
+            },
+            "1963": {
+              "valid": 0,
+              "total": 55
+            },
+            "1964": {
+              "valid": 0,
+              "total": 50
+            },
+            "1965": {
+              "valid": 0,
+              "total": 58
+            },
+            "1966": {
+              "valid": 0,
+              "total": 51
+            },
+            "1967": {
+              "valid": 0,
+              "total": 55
+            },
+            "1968": {
+              "valid": 0,
+              "total": 62
+            },
+            "1969": {
+              "valid": 0,
+              "total": 54
+            },
+            "1970": {
+              "valid": 0,
+              "total": 57
+            },
+            "1971": {
+              "valid": 0,
+              "total": 60
+            },
+            "1972": {
+              "valid": 0,
+              "total": 55
+            },
+            "1973": {
+              "valid": 0,
+              "total": 57
+            },
+            "1974": {
+              "valid": 0,
+              "total": 53
+            },
+            "1975": {
+              "valid": 0,
+              "total": 60
+            },
+            "1976": {
+              "valid": 0,
+              "total": 61
+            },
+            "1977": {
+              "valid": 0,
+              "total": 57
+            },
+            "1978": {
+              "valid": 0,
+              "total": 58
+            }
+          }
+        },
+        "FAST": {
+          "valid": 0,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 0,
+              "total": 49
+            },
+            "1961": {
+              "valid": 0,
+              "total": 45
+            },
+            "1962": {
+              "valid": 0,
+              "total": 45
+            },
+            "1963": {
+              "valid": 0,
+              "total": 55
+            },
+            "1964": {
+              "valid": 0,
+              "total": 50
+            },
+            "1965": {
+              "valid": 0,
+              "total": 58
+            },
+            "1966": {
+              "valid": 0,
+              "total": 51
+            },
+            "1967": {
+              "valid": 0,
+              "total": 55
+            },
+            "1968": {
+              "valid": 0,
+              "total": 62
+            },
+            "1969": {
+              "valid": 0,
+              "total": 54
+            },
+            "1970": {
+              "valid": 0,
+              "total": 57
+            },
+            "1971": {
+              "valid": 0,
+              "total": 60
+            },
+            "1972": {
+              "valid": 0,
+              "total": 55
+            },
+            "1973": {
+              "valid": 0,
+              "total": 57
+            },
+            "1974": {
+              "valid": 0,
+              "total": 53
+            },
+            "1975": {
+              "valid": 0,
+              "total": 60
+            },
+            "1976": {
+              "valid": 0,
+              "total": 61
+            },
+            "1977": {
+              "valid": 0,
+              "total": 57
+            },
+            "1978": {
+              "valid": 0,
+              "total": 58
+            }
+          }
+        },
+        "THICK": {
+          "valid": 0,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 0,
+              "total": 49
+            },
+            "1961": {
+              "valid": 0,
+              "total": 45
+            },
+            "1962": {
+              "valid": 0,
+              "total": 45
+            },
+            "1963": {
+              "valid": 0,
+              "total": 55
+            },
+            "1964": {
+              "valid": 0,
+              "total": 50
+            },
+            "1965": {
+              "valid": 0,
+              "total": 58
+            },
+            "1966": {
+              "valid": 0,
+              "total": 51
+            },
+            "1967": {
+              "valid": 0,
+              "total": 55
+            },
+            "1968": {
+              "valid": 0,
+              "total": 62
+            },
+            "1969": {
+              "valid": 0,
+              "total": 54
+            },
+            "1970": {
+              "valid": 0,
+              "total": 57
+            },
+            "1971": {
+              "valid": 0,
+              "total": 60
+            },
+            "1972": {
+              "valid": 0,
+              "total": 55
+            },
+            "1973": {
+              "valid": 0,
+              "total": 57
+            },
+            "1974": {
+              "valid": 0,
+              "total": 53
+            },
+            "1975": {
+              "valid": 0,
+              "total": 60
+            },
+            "1976": {
+              "valid": 0,
+              "total": 61
+            },
+            "1977": {
+              "valid": 0,
+              "total": 57
+            },
+            "1978": {
+              "valid": 0,
+              "total": 58
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "47_29",
+      "lat": 65.75,
+      "lon": 22.5,
+      "row": 47,
+      "column": 29,
+      "overlap_km2": 347.7094383958974,
+      "share_municipal_pct": 12.889764281509494,
+      "cell_km2": 639.0383009745636,
+      "coverage": {
+        "CONC": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "FAST": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "THICK": {
+          "valid": 917,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 44,
+              "total": 55
+            },
+            "1964": {
+              "valid": 48,
+              "total": 50
+            },
+            "1965": {
+              "valid": 54,
+              "total": 58
+            },
+            "1966": {
+              "valid": 48,
+              "total": 51
+            },
+            "1967": {
+              "valid": 41,
+              "total": 55
+            },
+            "1968": {
+              "valid": 59,
+              "total": 62
+            },
+            "1969": {
+              "valid": 50,
+              "total": 54
+            },
+            "1970": {
+              "valid": 56,
+              "total": 57
+            },
+            "1971": {
+              "valid": 53,
+              "total": 60
+            },
+            "1972": {
+              "valid": 43,
+              "total": 55
+            },
+            "1973": {
+              "valid": 53,
+              "total": 57
+            },
+            "1974": {
+              "valid": 48,
+              "total": 53
+            },
+            "1975": {
+              "valid": 52,
+              "total": 60
+            },
+            "1976": {
+              "valid": 58,
+              "total": 61
+            },
+            "1977": {
+              "valid": 27,
+              "total": 57
+            },
+            "1978": {
+              "valid": 44,
+              "total": 58
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "47_30",
+      "lat": 65.75,
+      "lon": 23.0,
+      "row": 47,
+      "column": 30,
+      "overlap_km2": 36.80363784742982,
+      "share_municipal_pct": 1.364329420403243,
+      "cell_km2": 639.0383009746135,
+      "coverage": {
+        "CONC": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "FAST": {
+          "valid": 1042,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 49,
+              "total": 49
+            },
+            "1961": {
+              "valid": 45,
+              "total": 45
+            },
+            "1962": {
+              "valid": 45,
+              "total": 45
+            },
+            "1963": {
+              "valid": 55,
+              "total": 55
+            },
+            "1964": {
+              "valid": 50,
+              "total": 50
+            },
+            "1965": {
+              "valid": 58,
+              "total": 58
+            },
+            "1966": {
+              "valid": 51,
+              "total": 51
+            },
+            "1967": {
+              "valid": 55,
+              "total": 55
+            },
+            "1968": {
+              "valid": 62,
+              "total": 62
+            },
+            "1969": {
+              "valid": 54,
+              "total": 54
+            },
+            "1970": {
+              "valid": 57,
+              "total": 57
+            },
+            "1971": {
+              "valid": 60,
+              "total": 60
+            },
+            "1972": {
+              "valid": 55,
+              "total": 55
+            },
+            "1973": {
+              "valid": 57,
+              "total": 57
+            },
+            "1974": {
+              "valid": 53,
+              "total": 53
+            },
+            "1975": {
+              "valid": 60,
+              "total": 60
+            },
+            "1976": {
+              "valid": 61,
+              "total": 61
+            },
+            "1977": {
+              "valid": 57,
+              "total": 57
+            },
+            "1978": {
+              "valid": 58,
+              "total": 58
+            }
+          }
+        },
+        "THICK": {
+          "valid": 867,
+          "total": 1042,
+          "by_season": {
+            "1960": {
+              "valid": 48,
+              "total": 49
+            },
+            "1961": {
+              "valid": 42,
+              "total": 45
+            },
+            "1962": {
+              "valid": 44,
+              "total": 45
+            },
+            "1963": {
+              "valid": 44,
+              "total": 55
+            },
+            "1964": {
+              "valid": 47,
+              "total": 50
+            },
+            "1965": {
+              "valid": 54,
+              "total": 58
+            },
+            "1966": {
+              "valid": 44,
+              "total": 51
+            },
+            "1967": {
+              "valid": 41,
+              "total": 55
+            },
+            "1968": {
+              "valid": 57,
+              "total": 62
+            },
+            "1969": {
+              "valid": 51,
+              "total": 54
+            },
+            "1970": {
+              "valid": 49,
+              "total": 57
+            },
+            "1971": {
+              "valid": 53,
+              "total": 60
+            },
+            "1972": {
+              "valid": 36,
+              "total": 55
+            },
+            "1973": {
+              "valid": 51,
+              "total": 57
+            },
+            "1974": {
+              "valid": 33,
+              "total": 53
+            },
+            "1975": {
+              "valid": 49,
+              "total": 60
+            },
+            "1976": {
+              "valid": 54,
+              "total": 61
+            },
+            "1977": {
+              "valid": 27,
+              "total": 57
+            },
+            "1978": {
+              "valid": 43,
+              "total": 58
+            }
+          }
+        }
+      }
+    }
+  ],
+  "geometry_sha256": "187727d28eb7608d3d2dbcaff43951f5223986d99342e86f8f6f268db082f69f",
+  "vector_crs_metadata": null,
+  "vector_crs": "GeoJSON RFC 7946 longitude/latitude, WGS84; explicit metadata recorded above",
+  "municipal_sea_km2": 2697.5624286216803,
+  "variable_metadata": {
+    "CONC": {
+      "long_name": "Total Ice Concentration",
+      "units": "%"
+    },
+    "FAST": {
+      "long_name": "Fast Ice Concentration",
+      "units": "%"
+    },
+    "THICK": {
+      "long_name": "Ice Thickness",
+      "units": "cm (missing values set to -9999)"
+    }
+  },
+  "observation_count": 1042,
+  "season_count": 19,
+  "grid_overlap_km2": 2697.5624270220824,
+  "outside_grid_km2": 1.5995979083527345e-06,
+  "cells_with_conc": 10,
+  "ever_observed_conc_km2": 2694.8556436739436
+}
