@@ -1,0 +1,28 @@
+name: Compare historical sea ice monthly and season indicators
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  indicators:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46628197436
+          name: copernicus-fixed-mask-1980-2026
+          path: fixed-input
+      - run: python scripts/compare_copernicus_indicators.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: copernicus-indicators-1980-2026
+          path: audit-output/copernicus-indicators/
+          if-no-files-found: warn
