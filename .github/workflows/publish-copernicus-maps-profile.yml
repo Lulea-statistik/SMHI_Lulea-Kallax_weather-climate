@@ -1,0 +1,42 @@
+name: Publish historical sea ice pilot maps and climate profiles
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: smhi-kallax-data-update
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install pillow
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46647392087
+          name: copernicus-map-pilot
+          path: map-input
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46628197436
+          name: copernicus-fixed-mask-1980-2026
+          path: fixed-input
+      - run: python scripts/publish_copernicus_maps_profile.py
+      - run: node --check docs/historical-seaice-extra.js
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/copernicus-maps docs/historical-seaice-profile.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish historical ice map pilot and climate profiles"
+          git pull --rebase origin main
+          git push origin HEAD:main
