@@ -1,0 +1,37 @@
+name: Compare Copernicus thickness on BASIS grid
+on:
+  workflow_dispatch:
+    inputs:
+      season:
+        description: Season start year
+        type: choice
+        default: '2023'
+        options: ['2017','2018','2019','2020','2021','2022','2023','2024']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      TEST_SEASON: ${{ inputs.season }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt copernicusmarine xarray netCDF4 "shapely>=2.0"
+      - run: python -m py_compile scripts/compare_basis_thickness.py
+      - name: Compare thickness
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: python scripts/compare_basis_thickness.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: basis-thickness-${{ inputs.season }}
+          path: |
+            audit-output/basis-thickness/*.json
+            audit-output/basis-thickness/*.csv
+          if-no-files-found: warn
