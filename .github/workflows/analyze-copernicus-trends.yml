@@ -1,0 +1,29 @@
+name: Analyse historical sea ice climate trends
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  trends:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy scipy matplotlib
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46637243221
+          name: copernicus-indicators-1980-2026
+          path: indicator-input
+      - run: python scripts/analyze_copernicus_trends.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: copernicus-climate-trends-1980-2026
+          path: audit-output/copernicus-trends/
+          if-no-files-found: warn
