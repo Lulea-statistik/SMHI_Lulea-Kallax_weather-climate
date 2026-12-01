@@ -1,0 +1,674 @@
+[
+  {
+    "id": "D01",
+    "title": "Giltiga observationsdatum 1980–2025",
+    "labels": [
+      "1980/81",
+      "1981/82",
+      "1982/83",
+      "1983/84",
+      "1984/85",
+      "1985/86",
+      "1986/87",
+      "1987/88",
+      "1988/89",
+      "1989/90",
+      "1990/91",
+      "1991/92",
+      "1992/93",
+      "1993/94",
+      "1994/95",
+      "1995/96",
+      "1996/97",
+      "1997/98",
+      "1998/99",
+      "1999/00",
+      "2000/01",
+      "2001/02",
+      "2002/03",
+      "2003/04",
+      "2004/05",
+      "2005/06",
+      "2006/07",
+      "2007/08",
+      "2008/09",
+      "2009/10",
+      "2010/11",
+      "2011/12",
+      "2012/13",
+      "2013/14",
+      "2014/15",
+      "2015/16",
+      "2016/17",
+      "2017/18",
+      "2018/19",
+      "2019/20",
+      "2020/21",
+      "2021/22",
+      "2022/23",
+      "2023/24",
+      "2024/25"
+    ],
+    "series": [
+      {
+        "label": "Iskoncentration",
+        "values": [
+          30,
+          29,
+          24,
+          27,
+          26,
+          29,
+          25,
+          27,
+          27,
+          25,
+          26,
+          23,
+          31,
+          27,
+          28,
+          29,
+          26,
+          30,
+          27,
+          27,
+          23,
+          27,
+          31,
+          27,
+          27,
+          24,
+          158,
+          144,
+          164,
+          169,
+          179,
+          139,
+          176,
+          158,
+          151,
+          148,
+          185,
+          176,
+          170,
+          181,
+          170,
+          196,
+          204,
+          209,
+          193
+        ]
+      },
+      {
+        "label": "Istjocklek",
+        "values": [
+          30,
+          29,
+          24,
+          27,
+          26,
+          29,
+          25,
+          27,
+          27,
+          25,
+          26,
+          23,
+          31,
+          27,
+          28,
+          29,
+          26,
+          30,
+          27,
+          27,
+          23,
+          27,
+          31,
+          27,
+          27,
+          24,
+          158,
+          144,
+          164,
+          169,
+          179,
+          139,
+          176,
+          158,
+          151,
+          25,
+          150,
+          176,
+          170,
+          148,
+          170,
+          196,
+          195,
+          209,
+          193
+        ]
+      }
+    ],
+    "unit": "datum",
+    "note": "Litet testfönster nära Luleå. Levererade tidsstämplar var dagliga även före 2006/07; giltiga värden då huvudsakligen veckovisa.",
+    "source": "https://github.com/Lulea-statistik/SMHI_Lulea-Kallax_weather-climate/actions/runs/46629160510"
+  },
+  {
+    "id": "D02",
+    "title": "Geografisk aggregering – iskoncentration",
+    "labels": [
+      "2017/18",
+      "2018/19",
+      "2019/20",
+      "2020/21",
+      "2021/22",
+      "2022/23",
+      "2023/24",
+      "2024/25"
+    ],
+    "series": [
+      {
+        "label": "MAE",
+        "values": [
+          0.85668,
+          0.98751,
+          1.38421,
+          1.7953,
+          0.85117,
+          0.92931,
+          0.84552,
+          1.67858
+        ]
+      }
+    ],
+    "unit": "procentenheter",
+    "note": "Dagliga par på gemensam yta. Samtliga: MAE 1,16 pp, bias +0,15 pp; största absoluta avvikelse 10,66 pp.",
+    "source": "https://github.com/Lulea-statistik/SMHI_Lulea-Kallax_weather-climate/actions/runs/46615767080"
+  },
+  {
+    "id": "D03",
+    "title": "Geografisk aggregering – istjocklek",
+    "labels": [
+      "2017/18",
+      "2018/19",
+      "2019/20",
+      "2020/21",
+      "2021/22",
+      "2022/23",
+      "2023/24",
+      "2024/25"
+    ],
+    "series": [
+      {
+        "label": "Enbart tjocklek",
+        "values": [
+          0.338,
+          0.248,
+          0.417,
+          0.322,
+          0.446,
+          0.446,
+          0.286,
+          0.321
+        ]
+      },
+      {
+        "label": "Koncentration och tjocklek",
+        "values": [
+          0.427,
+          0.315,
+          0.57,
+          0.383,
+          0.522,
+          0.546,
+          0.356,
+          0.887
+        ]
+      }
+    ],
+    "unit": "cm",
+    "note": "Daglig MAE, koncentrationsviktad tjocklek. Gemensam effekt 0,50 cm; maximal daglig avvikelse 8,27 cm.",
+    "source": "https://github.com/Lulea-statistik/SMHI_Lulea-Kallax_weather-climate/actions/runs/46625021443"
+  },
+  {
+    "id": "D04",
+    "title": "BASIS-kalendrar – iskoncentration",
+    "labels": [
+      "Säsongsmedel",
+      "Observerat maximum"
+    ],
+    "series": [
+      {
+        "label": "Geografi",
+        "values": [
+          0.422,
+          0.152
+        ]
+      },
+      {
+        "label": "Tid",
+        "values": [
+          4.413,
+          0.251
+        ]
+      },
+      {
+        "label": "Kombinerat",
+        "values": [
+          4.543,
+          0.434
+        ]
+      }
+    ],
+    "unit": "procentenheter",
+    "note": "152 kombinationer: 8 moderna vintrar × 19 historiska kalendrar. Medel över observerade datum, inte kalenderdagar.",
+    "source": "https://github.com/Lulea-statistik/SMHI_Lulea-Kallax_weather-climate/actions/runs/46619185090"
+  },
+  {
+    "id": "D05",
+    "title": "BASIS-kalendrar – istjocklek",
+    "labels": [
+      "Medeltjocklek",
+      "Max daglig medeltjocklek",
+      "Ekvivalent medel",
+      "Ekvivalent max"
+    ],
+    "series": [
+      {
+        "label": "Geografi",
+        "values": [
+          0.276,
+          0.407,
+          0.301,
+          0.448
+        ]
+      },
+      {
+        "label": "Tid",
+        "values": [
+          0.941,
+          0.516,
+          1.255,
+          1.1
+        ]
+      },
+      {
+        "label": "Kombinerat",
+        "values": [
+          1.037,
+          0.676,
+          1.479,
+          1.243
+        ]
+      }
+    ],
+    "unit": "cm",
+    "note": "Gemensam aggregering av koncentration och tjocklek; MAE för 152 kalenderkombinationer per mått. Ekvivalent tjocklek är modellerad isvolym per känd havsarea.",
+    "source": "https://github.com/Lulea-statistik/SMHI_Lulea-Kallax_weather-climate/actions/runs/46625021443"
+  },
+  {
+    "id": "D06",
+    "title": "Tidsmässig känslighet – koncentration",
+    "labels": [
+      "Säsongsmedel",
+      "Observerat maximum"
+    ],
+    "series": [
+      {
+        "label": "BASIS",
+        "values": [
+          4.413,
+          0.251
+        ]
+      },
+      {
+        "label": "Veckovis",
+        "values": [
+          5.015,
+          0.719
+        ]
+      }
+    ],
+    "unit": "procentenheter",
+    "note": "MAE. BASIS omfattar även observationsfönster; veckotestet använder sju veckodagar × åtta vintrar. Inte isolerad jämförelse av intervall.",
+    "source": "https://github.com/Lulea-statistik/SMHI_Lulea-Kallax_weather-climate/actions/runs/46629160510"
+  },
+  {
+    "id": "D07",
+    "title": "Tidsmässig känslighet – tjocklek",
+    "labels": [
+      "Medel",
+      "Max daglig medeltjocklek",
+      "Ekvivalent medel",
+      "Ekvivalent max"
+    ],
+    "series": [
+      {
+        "label": "BASIS",
+        "values": [
+          0.941,
+          0.516,
+          1.269,
+          1.1
+        ]
+      },
+      {
+        "label": "Veckovis",
+        "values": [
+          1.286,
+          1.089,
+          1.348,
+          1.775
+        ]
+      }
+    ],
+    "unit": "cm",
+    "note": "MAE. BASIS isolerat tidstest; veckotest utesluter ofullständig tjocklek.",
+    "source": "https://github.com/Lulea-statistik/SMHI_Lulea-Kallax_weather-climate/actions/runs/46629160510"
+  },
+  {
+    "id": "D08",
+    "title": "Underskattning av observerat tröskelspann",
+    "labels": [
+      "≥10 %",
+      "≥50 %",
+      "≥90 %"
+    ],
+    "series": [
+      {
+        "label": "BASIS",
+        "values": [
+          -7.572,
+          -7.895,
+          -9.52
+        ]
+      },
+      {
+        "label": "Veckovis",
+        "values": [
+          -10.375,
+          -15.625,
+          -18.625
+        ]
+      }
+    ],
+    "unit": "dagar",
+    "note": "Bias mot moderna giltiga dagliga observationer. Spann mellan första och sista observerade tröskeldatum, inte antal sammanhängande isdagar. Veckovis maximal absolut avvikelse 38, 35, 72 dagar.",
+    "source": "https://github.com/Lulea-statistik/SMHI_Lulea-Kallax_weather-climate/actions/runs/46629160510"
+  },
+  {
+    "id": "D09",
+    "title": "Tidpunkt för första och sista tröskelpassage",
+    "labels": [
+      "Första 10 %",
+      "Första 50 %",
+      "Första 90 %",
+      "Sista 10 %",
+      "Sista 50 %",
+      "Sista 90 %"
+    ],
+    "series": [
+      {
+        "label": "BASIS",
+        "values": [
+          6.204,
+          4.414,
+          5.237,
+          -1.368,
+          -3.48,
+          -4.283
+        ]
+      },
+      {
+        "label": "Veckovis",
+        "values": [
+          7.375,
+          9,
+          11.5,
+          -3,
+          -6.625,
+          -7.125
+        ]
+      }
+    ],
+    "unit": "dagar",
+    "note": "Bias; positiva värden betyder senare observerat datum. Inte exakta fysiska isläggnings- eller islossningsdatum.",
+    "source": "https://github.com/Lulea-statistik/SMHI_Lulea-Kallax_weather-climate/actions/runs/46629160510"
+  },
+  {
+    "id": "D10",
+    "title": "Historisk högsta tjockleksklass",
+    "labels": [
+      "1960/61",
+      "1961/62",
+      "1962/63",
+      "1963/64",
+      "1964/65",
+      "1965/66",
+      "1966/67",
+      "1967/68",
+      "1968/69",
+      "1969/70",
+      "1970/71",
+      "1971/72",
+      "1972/73",
+      "1973/74",
+      "1974/75",
+      "1975/76",
+      "1976/77",
+      "1977/78",
+      "1978/79"
+    ],
+    "series": [
+      {
+        "label": "Andel positiva cellobservationer",
+        "values": [
+          0,
+          0,
+          19.024390243902438,
+          41.37931034482759,
+          10.249307479224377,
+          7.922912205567452,
+          12.373737373737374,
+          28.723404255319153,
+          7.228915662650602,
+          13.18181818181818,
+          19.379844961240313,
+          0.5319148936170213,
+          0,
+          10.30640668523677,
+          0,
+          39.875389408099686,
+          20.41343669250646,
+          1.2605042016806722,
+          5.181347150259067
+        ]
+      }
+    ],
+    "unit": "%",
+    "note": "73 cm förekommer i 15 av 19 vintrar. Antalsandel, inte arealandel. Modern simulering når toppklassen endast två datum. Historisk verklig tjocklek över klassgränsen är okänd.",
+    "source": "https://github.com/Lulea-statistik/SMHI_Lulea-Kallax_weather-climate/actions/runs/46638332524"
+  },
+  {
+    "id": "D11",
+    "title": "Klassning 48,5 respektive 49,5 cm",
+    "labels": [
+      "2017/18",
+      "2018/19",
+      "2019/20",
+      "2020/21",
+      "2021/22",
+      "2022/23",
+      "2023/24",
+      "2024/25"
+    ],
+    "series": [
+      {
+        "label": "49,5 cm",
+        "values": [
+          1.146,
+          1.678,
+          0.818,
+          1.452,
+          1.526,
+          0.96,
+          1.272,
+          0.787
+        ]
+      },
+      {
+        "label": "48,5 cm",
+        "values": [
+          1.215,
+          1.478,
+          0.985,
+          1.315,
+          1.543,
+          0.883,
+          1.319,
+          0.804
+        ]
+      }
+    ],
+    "unit": "cm",
+    "note": "Daglig MAE efter klassning av aggregerade celler. Samtliga: 1,209 respektive 1,197 cm; bias +0,148 respektive −0,057 cm.",
+    "source": "https://github.com/Lulea-statistik/SMHI_Lulea-Kallax_weather-climate/actions/runs/46642597560"
+  },
+  {
+    "id": "D12",
+    "title": "Maximal daglig medeltjocklek efter klassning",
+    "labels": [
+      "2017/18",
+      "2018/19",
+      "2019/20",
+      "2020/21",
+      "2021/22",
+      "2022/23",
+      "2023/24",
+      "2024/25"
+    ],
+    "series": [
+      {
+        "label": "Oklassad",
+        "values": [
+          46.051,
+          45.128,
+          48.974,
+          48.889,
+          56.228,
+          46.291,
+          56.277,
+          49.581
+        ]
+      },
+      {
+        "label": "48,5 cm-klassning",
+        "values": [
+          44.684,
+          48.5,
+          48.374,
+          48.385,
+          54.08,
+          48.08,
+          56.433,
+          48.5
+        ]
+      }
+    ],
+    "unit": "cm",
+    "note": "Samma geografiska yta och isvikter; ofullständiga gemensamma datum uteslutna.",
+    "source": "https://github.com/Lulea-statistik/SMHI_Lulea-Kallax_weather-climate/actions/runs/46642597560"
+  },
+  {
+    "id": "D13",
+    "title": "Täckning av istjocklek på isytan",
+    "labels": [
+      "2015/16",
+      "2016/17",
+      "2017/18",
+      "2019/20",
+      "2022/23",
+      "2023/24"
+    ],
+    "series": [
+      {
+        "label": "Giltiga isyta-dagar",
+        "values": [
+          3.6308,
+          91.0652,
+          100,
+          86.6313,
+          100,
+          100
+        ]
+      }
+    ],
+    "unit": "%",
+    "note": "Koncentrationsviktad areal × observationsdag. 2015/16 bör uteslutas från säsongstjocklek; 2016/17 och 2019/20 behöver kvalitetsmarkering.",
+    "source": "https://github.com/Lulea-statistik/SMHI_Lulea-Kallax_weather-climate/actions/runs/46642597560"
+  },
+  {
+    "id": "D14",
+    "title": "Tjockleksluckor per månad",
+    "labels": [
+      "Okt",
+      "Nov",
+      "Dec",
+      "Jan",
+      "Feb",
+      "Mar",
+      "Apr",
+      "Maj",
+      "Jun"
+    ],
+    "series": [
+      {
+        "label": "2015/16",
+        "values": [
+          0,
+          0,
+          0,
+          23,
+          28,
+          28,
+          30,
+          12,
+          0
+        ]
+      },
+      {
+        "label": "2016/17",
+        "values": [
+          0,
+          6,
+          26,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "label": "2019/20",
+        "values": [
+          0,
+          8,
+          25,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      }
+    ],
+    "unit": "datum",
+    "note": "Antal datum med positiv koncentration och helt saknad lokal tjocklek. Ingen saknad tidsstämpel; rastervärden saknas. Övriga tre granskade vintrar hade noll sådana datum.",
+    "source": "https://github.com/Lulea-statistik/SMHI_Lulea-Kallax_weather-climate/actions/runs/46642597560"
+  }
+]
