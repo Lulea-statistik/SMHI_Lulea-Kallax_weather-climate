@@ -2156,6 +2156,7 @@ function renderSeaIceSources(){
     {name:'SMHI – publicerad lokal statistik',range:dates.length?[yr(dates[0]),yr(dates.at(-1))]:null,period:dates.length?dates[0]+' – '+dates.at(-1):'Saknas',info:'Används: polygonbaserad statistik; kartarkiv hanteras separat.',color:'#245987'},
     {name:'SMHI – historiska iskartor',range:[2003,new Date().getFullYear()+0.5],period:'2003 – framåt (översiktlig katalogtäckning)',info:'Under utredning: maskinläsbara polygoner ej verifierade.',color:'#8eb6d4'},
     {name:'Copernicus – Baltic Sea Ice',range:[yr('1980-11-03'),yr('2026-05-10')],period:'1980-11-03 – 2026-05-10',info:'Planerad pilot: raster, nominellt 1 km; lokal jämförbarhet ej testad.',color:'#8eb6d4'},
+    {name:'BASIS – historisk pilot',range:[yr('1960-11-25'),yr('1979-06-04')],period:'1960-11-25 – 1979-06-04',info:'Separat pilot: 1 042 observationsdatum; grovt rutnät, preliminär georeferering.',color:'#8eb6d4'},
     {name:'SMHI – digitaliserade isunderlag',range:[1957,1957.5],period:'Från 1957; slutår ej verifierat',info:'Markör för startår, inte en verifierad tidsperiod. Maximal isutbredning i Östersjöområdet.',color:'#999999'}
   ];
   destroyChart('seaIceSources');
