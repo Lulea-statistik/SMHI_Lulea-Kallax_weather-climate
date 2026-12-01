@@ -1,0 +1,30 @@
+name: Compare eight seasons on common BASIS resolution mask
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt copernicusmarine xarray netCDF4 "shapely>=2.0"
+      - run: python -m py_compile scripts/compare_basis_eight_seasons.py
+      - name: Compare eight seasons
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: python scripts/compare_basis_eight_seasons.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: basis-eight-season-comparison
+          path: |
+            audit-output/basis-resolution-eight/*.json
+            audit-output/basis-resolution-eight/*.csv
+            audit-output/basis-resolution-eight/*.geojson
+          if-no-files-found: warn
