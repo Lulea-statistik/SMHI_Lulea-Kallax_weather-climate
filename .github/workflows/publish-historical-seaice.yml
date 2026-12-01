@@ -1,0 +1,44 @@
+name: Publish historical Copernicus sea ice dashboard
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: smhi-kallax-data-update
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46639083325
+          name: copernicus-climate-trends-1980-2026
+          path: trend-input
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46637243221
+          name: copernicus-indicators-1980-2026
+          path: indicator-input
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46630084410
+          name: copernicus-frequency-1980-2026
+          path: frequency-input
+      - run: python scripts/build_historical_seaice_dashboard.py
+      - run: node --check docs/historical-seaice.js
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/historical-seaice-data.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish verified historical sea ice indicators"
+          git pull --rebase origin main
+          git push origin HEAD:main
