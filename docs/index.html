@@ -61,7 +61,7 @@
 
   <link rel="icon" type="image/x-icon" href="https://lulea-statistik.github.io/BR-brottsstatistik/kommun-favicon.ico?v=2">
 
-  <link rel="stylesheet" href="style.css?v=58">
+  <link rel="stylesheet" href="style.css?v=59">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -299,6 +299,7 @@
     </div>
     <div class="snowmap-layout">
       <div class="chart-card seaice-map-card snowmap-map-card">
+      <button type="button" class="chart-focus-button">Fokusläge</button>
         <h2 id="snowMapTitle">Analyserat snödjup i Luleå kommun</h2>
         <p id="snowMapHint" class="hint">Välj säsong och datum. Varje ruta visar analyserat snödjup från SMHIGridClim inom Luleå kommun.</p>
         <div id="snowMap" class="seaice-map snowmap-map" aria-label="Interaktiv karta över analyserat snödjup i Luleå kommun"></div>
@@ -368,6 +369,7 @@
     <div id="lightningNoData" class="chart-card full" style="display:none"><h2>Blixtdata väntar på första hämtningen</h2><p class="hint">Historiska blixtdata är för närvarande inte tillgängliga i rapporten.</p></div>
     <div class="lightning-layout">
       <div class="chart-card seaice-map-card lightning-map-card">
+      <button type="button" class="chart-focus-button">Fokusläge</button>
         <h2>Blixtnedslag i Luleå kommun</h2>
         <p class="hint">Kartan följer sidans filter för <b>Från år</b>, <b>Till år</b> och <b>Månad</b>. Vid flera valda år visar varje fast 2 × 2 km-ruta genomsnittligt antal registrerade urladdningar per år; vid ett enda år visas årets antal.</p>
         <div class="page-tools lightning-map-tools">
@@ -396,6 +398,7 @@
     </div>
     <div id="seaIceNoData" class="chart-card full" style="display:none"><h2>Havsisdata väntar på första hämtningen</h2><p class="hint">Historiska havsisdata är för närvarande inte tillgängliga i rapporten.</p></div>
     <div class="chart-card full seaice-map-card">
+      <button type="button" class="chart-focus-button">Fokusläge</button>
       <h2>Karta: Isutbredning</h2>
       <p class="hint">Den interaktiva kartan visar den faktiska geometri som används i havsisstatistiken. När datumsspecifik analysgeometri finns visar den blå polygonen SMHI:s analyserade havsyta inom Luleå; när hela den ytan är klassad som havsis visas 100 %. Den röda linjen visar Luleås kommunala havsyta.</p>
       <div id="seaIceMap" class="seaice-map" aria-label="Interaktiv karta över SMHI:s analyserade havsyta i Luleå"></div>
@@ -424,6 +427,7 @@
     <div class="page-tools"><label>Säsong<select id="algaeYear"></select></label></div>
     <div class="source-note"><b>Cyanobakterier – satellitobserverade ytansamlingar:</b> SMHI:s <i>SE.SR Ytansamling av alger</i> avser satellitbaserade observationer av ytansamlingar och risk för sådana. <b>Historisk WFS-kontroll 2002–2026:</b> inga objekt med klass 2 eller 3 returnerades inom Luleås NMD-baserade havsområde under juni–september något av de 25 åren (50 av 50 års-/klassfrågor lyckades). Detta betyder <b>inga registrerade ytansamlingar i den granskade WFS-produkten</b>, inte att all algblomning saknas. Moln, saknade satellitdata och dagar utan publicerat underlag begränsar slutsatsen. Klassernas betydelser bygger på WFS/WMS-jämförelser och är preliminära; äldre data 2002–2009 kan ha annan klassning. <a href="https://github.com/Lulea-statistik/SMHI_Lulea-Kallax_weather-climate/actions/runs/42800800236" target="_blank" rel="noopener noreferrer">Granskningsresultat 2002–2026</a>.</div>
     <div class="chart-card full seaice-map-card">
+      <button type="button" class="chart-focus-button">Fokusläge</button>
       <h2>SMHI:s satellitklasser i Luleås havsområde</h2>
       <p class="hint">Välj år och datum för att granska tillgängliga SMHI-polygoner. Den röda linjen visar havsavgränsningen. Grått betecknar moln och svart saknade data – ingetdera ska räknas som algfri havsyta. Endast datum med sparade kartpolygoner kan väljas.</p>
       <div id="algaeMap" class="seaice-map" aria-label="Interaktiv karta över SMHI:s alganalys i Luleås havsområde"></div>
@@ -587,6 +591,6 @@
 <script src="chart-accessibility.js?v=3"></script>
 <script src="sealevel.js?v=1"></script>
 <script src="sealevel-basin.js?v=9"></script>
-<script src="chart-focus.js?v=3"></script>
+<script src="chart-focus.js?v=4"></script>
 <script src="app.js?v=66"></script>
 </body></html>

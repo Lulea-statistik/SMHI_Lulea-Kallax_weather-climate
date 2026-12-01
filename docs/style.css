@@ -311,3 +311,7 @@ body{font-family:var(--font-body);line-height:1.5}
 .map-focus-dialog .seaice-map{flex:1 0 220px;height:auto;min-height:220px;max-height:none}
 .map-focus-dialog .seaice-season-controls{flex:none}
 @media(max-width:760px){.chart-focus-dialog.map-focus-dialog{width:100vw}}
+
+/* Map focus controls remain visible in normal flex and grid cards. */
+.seaice-map-card>.chart-focus-button{align-self:flex-end;flex:none;position:relative;z-index:1;margin:0 0 8px auto}
+.map-focus-dialog .seaice-map-card>.chart-focus-button{display:none}
