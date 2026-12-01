@@ -19,6 +19,8 @@ jobs:
           COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
           COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
         run: python scripts/compare_basis_eight_seasons.py
+      - name: Compare historical observation calendars
+        run: python scripts/compare_basis_temporal_sampling.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
