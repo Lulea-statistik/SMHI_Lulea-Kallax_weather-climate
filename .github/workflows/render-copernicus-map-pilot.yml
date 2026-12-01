@@ -1,0 +1,35 @@
+name: Render historical Copernicus sea ice map pilot
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt copernicusmarine xarray netCDF4 rasterio pillow
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46623622641
+          pattern: copernicus-history-*
+          path: history-input
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46628197436
+          name: copernicus-fixed-mask-1980-2026
+          path: fixed-input
+      - run: python scripts/render_copernicus_map_pilot.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: copernicus-map-pilot
+          path: audit-output/copernicus-map-pilot/
+          if-no-files-found: warn
