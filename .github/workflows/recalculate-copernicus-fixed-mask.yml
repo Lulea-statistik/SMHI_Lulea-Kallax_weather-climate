@@ -1,0 +1,32 @@
+name: Recalculate historical Copernicus on fixed sea mask
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  recalculate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt copernicusmarine xarray netCDF4
+      - name: Download verified historical audit artifacts
+        uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46623622641
+          pattern: copernicus-history-*
+          path: history-input
+          merge-multiple: false
+      - name: Recalculate on intersection of 46 masks
+        run: python scripts/recalculate_copernicus_fixed_mask.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: copernicus-fixed-mask-1980-2026
+          path: audit-output/copernicus-fixed-mask/
+          if-no-files-found: warn
