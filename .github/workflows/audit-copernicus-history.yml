@@ -1,0 +1,54 @@
+name: Audit historical Copernicus sea ice 1980-2026
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: Pilot (1980-1982) or all 46 seasons
+        type: choice
+        options: [pilot, all]
+        default: pilot
+permissions:
+  contents: read
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      matrix: ${{ steps.plan.outputs.matrix }}
+    steps:
+      - id: plan
+        env:
+          SCOPE: ${{ inputs.scope }}
+        run: |
+          python - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os
+          batches = [{"first":1980,"last":1982}] if os.environ["SCOPE"] == "pilot" else [{"first":y,"last":min(y+4,2025)} for y in range(1980,2026,5)]
+          print("matrix="+json.dumps({"include":batches}))
+          PY
+  audit:
+    needs: plan
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix: ${{ fromJSON(needs.plan.outputs.matrix) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    env:
+      FIRST_YEAR: ${{ matrix.first }}
+      LAST_YEAR: ${{ matrix.last }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt copernicusmarine xarray netCDF4
+      - name: Audit historical season grids
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: python scripts/audit_copernicus_history.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: copernicus-history-${{ matrix.first }}-${{ matrix.last }}
+          path: audit-output/copernicus-history/
+          if-no-files-found: warn
