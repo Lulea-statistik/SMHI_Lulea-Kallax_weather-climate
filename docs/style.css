@@ -303,11 +303,11 @@ body{font-family:var(--font-body);line-height:1.5}
 .chart-sort-button{font:inherit;color:inherit;background:transparent;border:0;padding:4px 0;text-align:left;cursor:pointer;width:100%}.chart-sort-button:hover{text-decoration:underline}.chart-sort-button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 /* Sea ice map: reuse the live card in a half-width, full-height modal. */
-.chart-focus-dialog.seaice-focus-dialog{box-sizing:border-box;width:50vw;height:100dvh;max-height:100dvh;max-width:none;margin:auto;padding:8px;overflow:auto}
-.seaice-focus-dialog[open]{display:flex;flex-direction:column}
-.seaice-focus-dialog>.chart-focus-close{flex:none}
-.seaice-focus-dialog>.seaice-map-card{box-sizing:border-box;display:flex;flex-direction:column;flex:1 0 auto;min-height:0;width:100%;margin:0}
-.seaice-focus-dialog .seaice-map-card>.chart-focus-button{align-self:flex-end;float:none;display:none}
-.seaice-focus-dialog #seaIceMap{flex:1 0 220px;height:auto;min-height:220px;max-height:none}
-.seaice-focus-dialog .seaice-season-controls{flex:none}
-@media(max-width:760px){.chart-focus-dialog.seaice-focus-dialog{width:100vw}}
+.chart-focus-dialog.map-focus-dialog{box-sizing:border-box;width:50vw;height:100dvh;max-height:100dvh;max-width:none;margin:auto;padding:8px;overflow:auto}
+.map-focus-dialog[open]{display:flex;flex-direction:column}
+.map-focus-dialog>.chart-focus-close{flex:none}
+.map-focus-dialog>.seaice-map-card{box-sizing:border-box;display:flex;flex-direction:column;flex:1 0 auto;min-height:0;width:100%;margin:0}
+.map-focus-dialog .seaice-map-card>.chart-focus-button{align-self:flex-end;float:none;display:none}
+.map-focus-dialog .seaice-map{flex:1 0 220px;height:auto;min-height:220px;max-height:none}
+.map-focus-dialog .seaice-season-controls{flex:none}
+@media(max-width:760px){.chart-focus-dialog.map-focus-dialog{width:100vw}}
