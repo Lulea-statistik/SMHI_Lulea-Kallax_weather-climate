@@ -1,0 +1,31 @@
+name: Compare eight winters of BASIS ice thickness
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt copernicusmarine xarray netCDF4 "shapely>=2.0"
+      - run: python -m py_compile scripts/compare_basis_thickness_eight.py scripts/compare_basis_thickness_temporal.py
+      - name: Compare eight winters
+        env:
+          COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+          COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+        run: python scripts/compare_basis_thickness_eight.py
+      - name: Compare historical calendars
+        run: python scripts/compare_basis_thickness_temporal.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: basis-thickness-eight
+          path: |
+            audit-output/basis-thickness-eight/*.csv
+            audit-output/basis-thickness-eight/*.json
+          if-no-files-found: warn
