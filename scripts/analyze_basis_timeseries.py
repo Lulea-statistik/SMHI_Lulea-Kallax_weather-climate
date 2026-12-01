@@ -81,7 +81,7 @@ try:
             for v in ("CONC","FAST"):
                 if units[v].strip().lower() not in ("%", "percent", "percentage", "per cent"):
                     raise ValueError(f"Unverified percentage units for {v}: {units[v]}")
-            if units["THICK"].strip().lower() not in ("cm","centimeter","centimeters","centimetre","centimetres"):
+            if units["THICK"].strip().lower() not in ("cm","centimeter","centimeters","centimetre","centimetres","cm (missing values set to -9999)"):
                 raise ValueError(f"Unverified thickness units: {units['THICK']}")
             cell_values = {}
             for c in report["cells"]:
