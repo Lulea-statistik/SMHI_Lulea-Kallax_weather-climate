@@ -390,13 +390,6 @@
 
   <section id="page-seaice" class="page">
     <div class="source-note"><b>Havsis:</b> SMHI:s SE.SR Analyskarta havsis klipps mot Luleå kommuns havsyta. Källans koordinatsystem läses från shapefilens PRJ-fil och geometrierna transformeras till EPSG:3006 innan arealer beräknas. Fastland och inlandsvatten ingår inte i beräkningsytan. Andelar beräknas mot den del av Luleås havsyta som faktiskt täcks av dagens SMHI-analys; kommunens totala havsyta och täckningsgrad sparas separat för kvalitetskontroll. Isanalysen bygger på satellitdata och observationer och är en tolkad lägesbild, inte en exakt lokal isbeskrivning.</div>
-    <div class="chart-card full"><h2>Datakällor och tidsomfång</h2>
-      <p class="hint">Mörkblått visar lokalt analyserade data. Grönt visar historiska eller harmoniserade pilotanalyser; grått visar kataloguppgifter eller historiska underlag utan verifierad sammanhängande lokal serie. Staplarna anger tidsomfång, inte daglig datatäckning. Diagrammet påverkas inte av issäsongsfiltret.</p>
-      <canvas id="seaIceSources"></canvas><p class="hint"><b>Metodutvärdering:</b> <a href="seaice-method.html">Havsis – jämförbarhet, upplösning och datakvalitet</a>. 14 numrerade diagram och verifierade känslighetstester.</p><p class="hint"><b>Copernicus 1980–2026:</b> <a href="historical-seaice.html">Historisk havsis – klimatindikatorer och trender</a>. 46 issäsonger på fast geografisk analysyta.</p>
-      <p class="hint"><b>BASIS 1960/61–1978/79:</b> <a href="basis.html">Historisk havsis – BASIS (pilot)</a>. 1 042 faktiska observationsdatum; preliminär geografisk överlappsanalys. Ingår även i den harmoniserade klimatprofilen.</p>
-      <p class="hint"><b>Harmoniserade klimatprofiler 1960–2026:</b> <a href="historical-seaice.html#harmonizedCard">Iskoncentration, medeltjocklek, ekvivalent istjocklek och isvolym</a>. Fast analysyta cirka 2 332 km²; 65 issäsonger, 1979/80 saknas. Tjockleksdiagrammen kräver separat publicering av underlaget. Källövergången är inte kalibrerad.</p><p class="hint">Källor: <a href="https://www.smhi.se/data/hav-och-havsmiljo/havsis">SMHI – havsis och historiska iskartor</a> · <a href="https://data.marine.copernicus.eu/product/SEAICE_BAL_PHY_L4_MY_011_019/description">Copernicus Marine – historisk havsis</a> · <a href="https://www.smhi.se/klimat/klimatet-da-och-nu/klimatindikatorer/maximal-havsisutbredning">SMHI – maximal havsisutbredning</a>.</p>
-      <p class="hint">Historiska kartor från 2003 har inventerats genom stickprov; en sammanhängande lokal polygonserie är inte verifierad. Copernicus har raster med nominellt 1 km upplösning (1980-11-03–2026-05-10 enligt katalogen). Hela den lokala serien med 4 152 observationsdatum har granskats för koncentration och tjocklek. SMHI:s digitaliserade underlag från 1957 avser maximal isutbredning i Östersjöområdet; slutår och lokal tillgång är inte verifierade.</p>
-    </div>
     <div id="seaIceNoData" class="chart-card full" style="display:none"><h2>Havsisdata väntar på första hämtningen</h2><p class="hint">Historiska havsisdata är för närvarande inte tillgängliga i rapporten.</p></div>
     <div class="chart-card full seaice-map-card">
       <button type="button" class="chart-focus-button">Fokusläge</button>
@@ -594,5 +587,5 @@
 <script src="sealevel.js?v=1"></script>
 <script src="sealevel-basin.js?v=9"></script>
 <script src="chart-focus.js?v=4"></script>
-<script src="app.js?v=66-seaice-timeline"></script>
-<script src="seaice-main-climate.js?v=1"></script></body></html>
+<script src="app.js?v=67-seaice-cleanup"></script>
+<script src="seaice-main-climate.js?v=2"></script></body></html>
