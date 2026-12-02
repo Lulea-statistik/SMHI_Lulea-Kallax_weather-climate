@@ -1,0 +1,34 @@
+name: Audit harmonized Copernicus thickness 1980-2026
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+      COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt copernicusmarine xarray netCDF4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46628197436
+          name: copernicus-fixed-mask-1980-2026
+          path: fixed-input
+      - run: python scripts/audit_harmonized_copernicus_thickness.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: harmonized-copernicus-thickness-audit
+          path: |
+            audit-output/harmonized-copernicus-thickness/*.csv
+            audit-output/harmonized-copernicus-thickness/*.json
+          if-no-files-found: warn
