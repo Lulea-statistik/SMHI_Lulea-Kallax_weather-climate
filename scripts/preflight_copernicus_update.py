@@ -3,6 +3,7 @@ import json, hashlib
 from pathlib import Path
 import numpy as np
 import copernicusmarine
+import xarray as xr
 from build_harmonized_seaice_profile import one
 from audit_copernicus_anomalies import fingerprint
 from analyze_copernicus_seaice import verify_grid
@@ -36,16 +37,31 @@ def main():
         if len(dates)==0 or np.isnat(dates).any():
             raise ValueError("Invalid source time axis")
         latest = str(dates.max())
+    # Streaming access may omit the CF grid mapping variable. Use the same
+    # local NetCDF subset method as the successful historical thickness audit.
+    sample = OUT / "latest-concentration.nc"
+    copernicusmarine.subset(dataset_id=DATASET,
+        minimum_longitude=float(lon.min())-.03,
+        maximum_longitude=float(lon.max())+.03,
+        minimum_latitude=float(lat.min())-.03,
+        maximum_latitude=float(lat.max())+.03,
+        start_datetime=latest+"T00:00:00",
+        end_datetime=latest+"T23:59:59",
+        output_directory=OUT,output_filename=sample.name,overwrite=True)
+    with xr.open_dataset(sample,decode_coords="all") as ds:
         x,y,_,_ = verify_grid(ds)
         ix,iy = indices(x,lon),indices(y,lat)
         if ds.ice_concentration.attrs.get("units")!="%":
             raise ValueError("Unexpected concentration unit")
-        # Validate most recent source grid over the immutable support.
-        a = ds.ice_concentration.isel(time=int(np.argmax(dates)),latitude=iy,longitude=ix).transpose("latitude","longitude").values
+        sample_dates = [str(t)[:10] for t in ds.time.values]
+        if sample_dates != [latest]:
+            raise ValueError(f"Unexpected subset dates: {sample_dates}")
+        a = ds.ice_concentration.isel(time=0,latitude=iy,longitude=ix).transpose("latitude","longitude").values
         local = np.asarray(a[fixed],float)
         good = np.isfinite(local)&(local>=0)&(local<=100)
         coverage = float(w[fixed][good].sum()/w[fixed].sum())
         value = float(np.average(local,weights=w[fixed])) if good.all() else None
+    sample.unlink()
     report = dict(dataset=DATASET, source_latest_date=latest, published_latest_week_observation=last,
                   fixed_area_km2=area, source_crs="EPSG:4326", area_crs="EPSG:3006",
                   fixed_mask_fingerprint=EXPECTED, weights_fingerprint=fingerprint(w),
