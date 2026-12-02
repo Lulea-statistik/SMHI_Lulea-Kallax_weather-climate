@@ -39,11 +39,13 @@ function drawTrend(){
  return stat==="max"?Math.max(...a):stat==="median"?quant(a,.5):mean(a);
  });
  const sets=[dataset("BASIS",values.map((v,i)=>years[i]<1980?v:null),"#568b79"),dataset("Copernicus",values.map((v,i)=>years[i]>=1980?v:null),"#245987")];
- if($("iceTrendLine").checked)for(const [name,condition] of [["BASIS",y=>y<1980],["Copernicus",y=>y>=1980]]){
+ const trendGroups=[["BASIS",y=>y<1980],["Copernicus",y=>y>=1980]];
+ if(source==="combined"&&years.some((y,i)=>y<1980&&valid(values[i]))&&years.some((y,i)=>y>=1980&&valid(values[i])))trendGroups.push(["BASIS + Copernicus",()=>true]);
+ if($("iceTrendLine").checked)for(const [name,condition] of trendGroups){
  const pts=years.map((y,i)=>[y,values[i]]).filter(([y,v])=>condition(y)&&valid(v));
  if(pts.length<10)continue;
  const x=mean(pts.map(p=>p[0])),z=mean(pts.map(p=>p[1])),s=pts.reduce((a,p)=>a+(p[0]-x)*(p[1]-z),0)/pts.reduce((a,p)=>a+(p[0]-x)**2,0);
- sets.push(dataset("Linjär trend – "+name,years.map(y=>y>=pts[0][0]&&y<=pts.at(-1)[0]?z+s*(y-x):null),"#ff6384",{borderDash:[6,4],pointRadius:0}));
+ sets.push(dataset("Linjär trend – "+name,years.map(y=>y>=pts[0][0]&&y<=pts.at(-1)[0]?z+s*(y-x):null),"#ff6384",{borderDash:name==="BASIS + Copernicus"?[]:[6,4],borderWidth:name==="BASIS + Copernicus"?3:2,pointRadius:0}));
  }
  trend?.destroy();trend=new Chart($("iceTrendMain"),config(years.map(label),sets,"%",null));
  $("iceTrendStatus").textContent=values.filter(valid).length+" giltiga issäsonger. Luckan 1979/80 och övrigt bortfall visas utan interpolering.";
