@@ -2163,7 +2163,7 @@ function renderSeaIce(f){
   const noData=el('seaIceNoData');
   const has=daily.length>0||seasonal.length>0;
   if(noData)noData.style.display=has?'none':'block';
-  ['seaIceDaily','seaIceThickness','seaIceFast','seaIceLength'].forEach(id=>{
+  ['seaIceDaily','seaIceThickness'].forEach(id=>{
     const canvas=el(id);
     if(canvas)canvas.parentElement.style.display=has?'block':'none';
     if(!has)destroyChart(id);
@@ -2185,10 +2185,6 @@ function renderSeaIce(f){
     destroyChart('seaIceDaily');
     destroyChart('seaIceThickness');
   }
-
-  const labels=seasonal.map(r=>r.season);
-  barChart('seaIceFast',labels,seasonal.map(r=>r.max_fast_ice_share_pct),'%','#d8b4fe');
-  barChart('seaIceLength',labels,seasonal.map(r=>r.season_length_days),'dygn');
 
   const latest=seasonal.length?seasonal[seasonal.length-1]:null;
   const latestDaily=daily.at(-1);
