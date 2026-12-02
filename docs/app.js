@@ -2067,7 +2067,8 @@ async function initSeaIceMap(){
     const municipal=L.geoJSON(geo,{
       filter:f=>f?.properties?.kind==='municipal_sea',
       style:{color:'#dc2626',weight:2.5,fill:false,fillOpacity:0}
-    }).addTo(seaIceLeafletMap);
+    });
+    L.control.layers(null,{'Kommunal havsyta (referens)':municipal},{collapsed:true,position:'topleft'}).addTo(seaIceLeafletMap);
 
     const bounds=municipal.getBounds();
     if(bounds.isValid())seaIceLeafletMap.fitBounds(bounds.pad(.03));
@@ -2076,8 +2077,7 @@ async function initSeaIceMap(){
     legend.onAdd=()=>{
       const div=L.DomUtil.create('div','seaice-map-legend');
       div.innerHTML=
-        '<div><i style="background:rgba(103,183,225,.55);border:2px solid #1f5f8b"></i>SMHI analyserad havsyta</div>'+
-        '<div><i style="background:transparent;border:2px solid #dc2626"></i>Kommunal havsyta</div>';
+        '<div><i style="background:rgba(103,183,225,.55);border:2px solid #1f5f8b"></i>SMHI analyserad havsyta</div>';
       return div;
     };
     legend.addTo(seaIceLeafletMap);
