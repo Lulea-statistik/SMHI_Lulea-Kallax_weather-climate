@@ -1,0 +1,43 @@
+name: Preserve verified Copernicus analysis mask
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+  pull-requests: write
+jobs:
+  preserve:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install numpy
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46904318047
+          name: copernicus-update-preflight
+          path: verified-input
+      - run: python scripts/preserve_copernicus_mask.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: permanent-mask-candidate
+          path: data/copernicus/
+          if-no-files-found: error
+      - name: Commit verified mask on dedicated branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          branch="data/copernicus-verified-mask-${GITHUB_RUN_ID}"
+          git switch -c "$branch"
+          git add data/copernicus/
+          git diff --cached --quiet && exit 0
+          git commit -m "Preserve verified Copernicus fixed analysis mask"
+          git push origin "$branch"
+          echo "Review branch: $branch" >> "$GITHUB_STEP_SUMMARY"
+          gh pr create --base main --head "$branch" --title "Havsis – permanent verifierad Copernicusmask" --body "Originalmask från verifiering 46904318047. Kontrollerade koordinater, vikter och fingeravtryck. Inga ändrade diagram eller historiska värden." || echo "Open a PR manually from the review branch if GitHub Actions PR creation is disabled."
