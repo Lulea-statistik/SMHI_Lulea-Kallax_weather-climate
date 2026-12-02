@@ -21,8 +21,8 @@ function drawProfile(){
  const cols=keys.map((_,i)=>matrix.map(a=>a[i]).filter(valid)),q=p=>cols.map(a=>a.length>=min?quant(a,p):null);
  const extremes=years.map(y=>{const a=series(y,[1,2,3],"month",m,100);return a.every(valid)?mean(a):null});
  const extreme=extremes.reduce((best,v,i)=>valid(v)&&(best<0||v>extremes[best])?i:best,-1);
- const latest=start+29,selection=$("iceClimateCompare").value,compare=selection==="latest"?latest:Number(selection);
- const sets=[dataset("P10",q(.1),"#c1c5cb"),dataset("P90",q(.9),"#c1c5cb",{fill:"-1",backgroundColor:"rgba(209,213,219,.28)"}),dataset("P25",q(.25),"#9ca3af"),dataset("P75",q(.75),"#9ca3af",{fill:"-1",backgroundColor:"rgba(156,163,175,.28)"}),dataset("Median",q(.5),"#6b7280"),dataset(label(compare)+(compare===latest?" (senaste år)":""),series(compare,keys,res,m,c),"#2563eb")];
+ const latest=start+29;
+ const sets=[dataset("P10",q(.1),"#c1c5cb"),dataset("P90",q(.9),"#c1c5cb",{fill:"-1",backgroundColor:"rgba(209,213,219,.28)"}),dataset("P25",q(.25),"#9ca3af"),dataset("P75",q(.75),"#9ca3af",{fill:"-1",backgroundColor:"rgba(156,163,175,.28)"}),dataset("Median",q(.5),"#6b7280"),dataset(label(latest)+" (senaste år)",series(latest,keys,res,m,c),"#2563eb")];
  if(extreme>=0)sets.push(dataset(label(years[extreme])+" – högst jan–mar",matrix[extreme],"#2e8b57",{borderDash:[6,4]}));
  profile?.destroy();profile=new Chart($("iceClimateMain"),config(keys.map(k=>"v. "+k),sets,"%",cols.map(a=>a.length)));
  $("iceClimateLabel").textContent=label(start)+"–"+label(start+29);
@@ -51,11 +51,8 @@ function drawTrend(){
 (async()=>{try{
  const r=await fetch("harmonized-seaice-profile.json");if(!r.ok)throw Error("Koncentrationsunderlag saknas");const d=await r.json();rows=d.rows.filter(r=>r.mode==="all_values");
  if(d.meta.basis_seasons!==19||d.meta.copernicus_seasons!==46)throw Error("Oväntad säsongsinventering");
- for(let y=1980;y<=2025;y++)$("iceClimateCompare").add(new Option(label(y),y));
- $("iceClimateCompare").value="latest";
  $("iceClimateData").textContent="Areaviktad iskoncentration (%).";
- for(const id of ["iceClimateMin","iceClimateCompare"])$(id).addEventListener("input",drawProfile);
- $("iceClimateStart").addEventListener("input",()=>{$("iceClimateCompare").value="latest";drawProfile()});
+ for(const id of ["iceClimateMin","iceClimateStart"])$(id).addEventListener("input",drawProfile);
  for(const id of ["iceTrendSource","iceTrendStat","iceTrendCoverage","iceTrendWindow","iceTrendLine"])$(id).addEventListener("change",drawTrend);
  drawProfile();drawTrend();
 }catch(e){$("iceClimateData").textContent=e.message;$("iceTrendStatus").textContent=e.message}})();
