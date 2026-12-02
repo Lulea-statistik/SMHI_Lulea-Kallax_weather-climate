@@ -43,7 +43,7 @@ function drawTrend(){
  const pts=years.map((y,i)=>[y,values[i]]).filter(([y,v])=>condition(y)&&valid(v));
  if(pts.length<10)continue;
  const x=mean(pts.map(p=>p[0])),z=mean(pts.map(p=>p[1])),s=pts.reduce((a,p)=>a+(p[0]-x)*(p[1]-z),0)/pts.reduce((a,p)=>a+(p[0]-x)**2,0);
- sets.push(dataset("Linjär trend – "+name,years.map(y=>y>=pts[0][0]&&y<=pts.at(-1)[0]?z+s*(y-x):null),"#c34b42",{borderDash:[6,4],pointRadius:0}));
+ sets.push(dataset("Linjär trend – "+name,years.map(y=>y>=pts[0][0]&&y<=pts.at(-1)[0]?z+s*(y-x):null),"#ff6384",{borderDash:[6,4],pointRadius:0}));
  }
  trend?.destroy();trend=new Chart($("iceTrendMain"),config(years.map(label),sets,"%",null));
  $("iceTrendStatus").textContent=values.filter(valid).length+" giltiga issäsonger. Luckan 1979/80 och övrigt bortfall visas utan interpolering.";
