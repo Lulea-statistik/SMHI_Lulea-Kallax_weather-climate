@@ -1,0 +1,32 @@
+name: Copernicus concentration update preflight
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+      COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt copernicusmarine xarray netCDF4
+      - uses: actions/download-artifact@v4
+        with:
+          github-token: ${{ github.token }}
+          run-id: 46628197436
+          name: copernicus-fixed-mask-1980-2026
+          path: fixed-input
+      - run: python scripts/preflight_copernicus_update.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: copernicus-update-preflight
+          path: audit-output/copernicus-update-preflight/
+          if-no-files-found: error
+          retention-days: 90
