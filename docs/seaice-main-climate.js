@@ -1,7 +1,7 @@
 "use strict";
 (()=>{
 const $=id=>document.getElementById(id),label=y=>y+"/"+String(y+1).slice(-2);
-let rows=[],profile,trend;
+let rows=[],profile,trend,latestTrendSeason;
 const mean=a=>a.reduce((s,v)=>s+v,0)/a.length;
 const quant=(a,p)=>{if(!a.length)return null;const s=a.slice().sort((x,y)=>x-y),i=(s.length-1)*p;return s[Math.floor(i)]+(s[Math.ceil(i)]-s[Math.floor(i)])*(i%1)};
 const valid=Number.isFinite;
@@ -45,7 +45,7 @@ function drawProfile(){
 }
 function drawTrend(){
  const source=$("iceTrendSource").value,stat=$("iceTrendStat").value,c=+$("iceTrendCoverage").value,mm=$("iceTrendWindow").value.split(",").map(Number);
- const years=Array.from({length:66},(_,i)=>1960+i);
+ const years=Array.from({length:latestTrendSeason-1960+1},(_,i)=>1960+i);
  const values=years.map(y=>{
  if(y===1979||(source==="BASIS"&&y>=1980)||(source==="Copernicus"&&y<1980))return null;
  const a=mm.map(m=>aggregate(rows.filter(r=>r.y===y&&r.month===m),"conc",c,stat));
@@ -66,7 +66,11 @@ function drawTrend(){
 }
 (async()=>{try{
  const r=await fetch("harmonized-seaice-profile.json");if(!r.ok)throw Error("Koncentrationsunderlag saknas");const d=await r.json();rows=d.rows.filter(r=>r.mode==="all_values");
- if(d.meta.basis_seasons!==19||d.meta.copernicus_seasons!==46)throw Error("Oväntad säsongsinventering");
+ if(d.meta.basis_seasons!==19||d.meta.copernicus_seasons<46)throw Error("Oväntad säsongsinventering");
+ const observedCopernicus=rows.filter(r=>r.source==="Copernicus"&&Number.isInteger(r.y)&&valid(r.value));
+ if(!observedCopernicus.length)throw Error("Copernicusobservationer saknas");
+ latestTrendSeason=Math.max(...observedCopernicus.map(r=>r.y));
+ $("iceTrendHeading").textContent="Istäcke i Luleå Kommun 1960-"+(latestTrendSeason+1);
  $("iceClimateData").textContent="Areaviktad iskoncentration (%).";
  for(const id of ["iceClimateMin","iceClimateStart"])$(id).addEventListener("input",drawProfile);
  for(const id of ["iceTrendSource","iceTrendStat","iceTrendCoverage","iceTrendWindow","iceTrendLine"])$(id).addEventListener("change",drawTrend);
