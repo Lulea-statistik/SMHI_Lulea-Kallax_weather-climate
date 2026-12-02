@@ -1,0 +1,21 @@
+name: Copernicus incremental regression tests
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'scripts/update_copernicus_concentration.py'
+      - 'scripts/test_incremental_copernicus.py'
+      - '.github/workflows/copernicus-incremental-tests.yml'
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt copernicusmarine xarray netCDF4
+      - run: python scripts/test_incremental_copernicus.py
