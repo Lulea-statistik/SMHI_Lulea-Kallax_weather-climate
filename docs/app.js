@@ -2149,24 +2149,7 @@ function buildSeaIceMissingTail(timeline,field){
   return out;
 }
 
-function renderSeaIceSources(){
-  const dates=(DATA.sea_ice?.daily||[]).map(r=>String(r.date||'')).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
-  const yr=d=>Number(d.slice(0,4))+(Date.parse(d+'T00:00:00Z')-Date.UTC(Number(d.slice(0,4)),0,1))/(Date.UTC(Number(d.slice(0,4))+1,0,1)-Date.UTC(Number(d.slice(0,4)),0,1));
-  const rows=[
-    {name:'SMHI – lokal polygonstatistik',range:dates.length?[yr(dates[0]),yr(dates.at(-1))]:null,period:dates.length?dates[0]+' – '+dates.at(-1):'Saknas',info:'Faktiska lokala observationsdatum; luckor kan förekomma. Uppdateras med ordinarie statistik.',color:'#245987'},
-    {name:'Copernicus – lokal historisk analys',range:[yr('1980-11-03'),yr('2026-05-10')],period:'1980–2026 (46 issäsonger)',info:'4 152 observationsdatum på fast havsyta ca 2 332 km²; koncentration och tjocklek granskade. Ändpunkterna visar produktens katalogperiod, inte kontinuerlig lokal täckning.',color:'#245987'},
-    {name:'BASIS – lokal historisk analys (pilot)',range:[yr('1960-11-25'),yr('1979-06-04')],period:'1960-11-25 – 1979-06-04 (19 issäsonger)',info:'1 042 observationer; preliminär georeferering och klassad istjocklek. Ingår i harmoniserad koncentrationsprofil.',color:'#568b79'},
-    {name:'Harmoniserad BASIS–Copernicus (pilot)',range:[yr('1960-11-25'),yr('1979-06-04')],period:'1960/61–1978/79',info:'Historisk del av harmoniserad analys. 1979/80 saknas.',color:'#568b79'},
-    {name:'Harmoniserad analys – modern del',range:[yr('1980-11-03'),yr('2026-05-10')],period:'1980/81–2025/26',info:'Modern del av harmoniserad analys; källövergången är inte kalibrerad. Tjockleksprofiler kräver separat publicering.',color:'#568b79'},
-    {name:'SMHI – historiska iskartor (katalog)',range:[2003,new Date().getFullYear()+0.5],period:'Från 2003 (översiktlig kataloguppgift)',info:'Inte en verifierad sammanhängande lokal polygonserie. Stickprov i vektorarkivet har genomförts.',color:'#999999'},
-    {name:'SMHI – digitaliserade isunderlag',range:[1957,1957.5],period:'Från 1957; slutår ej verifierat',info:'Startmarkör för maximal isutbredning i Östersjöområdet; inte en lokal tidsserie.',color:'#999999'}
-  ];
-  destroyChart('seaIceSources');
-  charts.seaIceSources=new Chart(el('seaIceSources'),{type:'bar',data:{labels:rows.map(r=>r.name),datasets:[{label:'Tidsomfång',data:rows.map(r=>r.range),backgroundColor:rows.map(r=>r.color),borderWidth:0}]},options:{indexAxis:'y',responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>rows[c.dataIndex].period,afterLabel:c=>rows[c.dataIndex].info}}},scales:{x:{min:1950,max:Math.max(2030,new Date().getFullYear()+2),ticks:{stepSize:10},title:{display:true,text:'År'}},y:{ticks:{autoSkip:false}}}}});
-}
-
 function renderSeaIce(f){
-  renderSeaIceSources();
   const S=DATA.sea_ice||{};
   const seasonal=(S.seasonal||[])
     .filter(r=>r.start_year>=f.from&&r.start_year<=f.to)
