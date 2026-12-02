@@ -24,7 +24,23 @@ function drawProfile(){
  const latest=start+29;
  const sets=[dataset("P10",q(.1),"#c1c5cb"),dataset("P90",q(.9),"#c1c5cb",{fill:"-1",backgroundColor:"rgba(209,213,219,.28)"}),dataset("P25",q(.25),"#9ca3af"),dataset("P75",q(.75),"#9ca3af",{fill:"-1",backgroundColor:"rgba(156,163,175,.28)"}),dataset("Median",q(.5),"#6b7280"),dataset(label(latest)+" (senaste år)",series(latest,keys,res,m,c),"#2563eb")];
  if(extreme>=0)sets.push(dataset(label(years[extreme])+" – högst jan–mar",matrix[extreme],"#2e8b57",{borderDash:[6,4]}));
- profile?.destroy();profile=new Chart($("iceClimateMain"),config(keys.map(k=>"v. "+k),sets,"%",cols.map(a=>a.length)));
+ // ISO week belongs to the month containing its Thursday; use latest season
+ // in the selected window as the calendar reference for month labels only.
+ const monthGroups=new Map();
+ keys.forEach((week,i)=>{
+   const y=week>=44?latest:latest+1;
+   const jan4=new Date(Date.UTC(y,0,4));
+   const thursday=new Date(jan4.getTime()+((4-(jan4.getUTCDay()||7))+(week-1)*7)*86400000);
+   const month=thursday.getUTCMonth();
+   if(!monthGroups.has(month))monthGroups.set(month,[]);
+   monthGroups.get(month).push(i);
+ });
+ const monthNames=["Jan","Feb","Mar","Apr","Maj","Jun","Jul","Aug","Sep","Okt","Nov","Dec"];
+ const monthTicks=new Map(Array.from(monthGroups,([month,indices])=>[indices[Math.floor((indices.length-1)/2)],monthNames[month]]));
+ const cfg=config(keys.map(k=>"v. "+k),sets,"%",cols.map(a=>a.length));
+ cfg.options.scales.x={type:"category",position:"bottom",weight:0,ticks:{maxRotation:0,autoSkip:true}};
+ cfg.options.scales.xMonths={type:"category",axis:"x",position:"bottom",weight:1,grid:{display:false,drawTicks:false},border:{display:false},ticks:{autoSkip:false,maxRotation:0,callback:value=>monthTicks.get(value)||""}};
+ profile?.destroy();profile=new Chart($("iceClimateMain"),cfg);
  $("iceClimateLabel").textContent=label(start)+"–"+label(start+29);
 }
 function drawTrend(){
