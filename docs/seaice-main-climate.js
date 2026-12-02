@@ -26,7 +26,7 @@ function drawProfile(){
  const sets=[dataset("P10",q(.1),"#c1c5cb"),dataset("P90",q(.9),"#c1c5cb",{fill:"-1",backgroundColor:"rgba(209,213,219,.28)"}),dataset("P25",q(.25),"#9ca3af"),dataset("P75",q(.75),"#9ca3af",{fill:"-1",backgroundColor:"rgba(156,163,175,.28)"}),dataset("Median",q(.5),"#6b7280"),dataset(label(compare),series(compare,keys,res,m,c),"#2563eb")];
  if(extreme>=0)sets.push(dataset(label(years[extreme])+" – högst jan–mar",matrix[extreme],"#2e8b57",{borderDash:[6,4]}));
  profile?.destroy();profile=new Chart($("iceClimateMain"),config(keys.map(k=>res==="month"?names[k]:"v. "+k),sets,m==="conc"?"%":m==="volume"?"miljoner m³":"cm",cols.map(a=>a.length)));
- $("iceClimateLabel").textContent=label(start)+"–"+label(start+29)+" · "+cols.map((a,i)=>(res==="month"?names[keys[i]]:"v."+keys[i])+": "+a.length).join(", ");
+ $("iceClimateLabel").textContent=label(start)+"–"+label(start+29);
  $("iceClimateCoverage").disabled=res==="week";
 }
 function drawTrend(){
