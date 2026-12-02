@@ -53,7 +53,7 @@ function drawTrend(){
  if(d.meta.basis_seasons!==19||d.meta.copernicus_seasons!==46)throw Error("Oväntad säsongsinventering");
  for(let y=1980;y<=2025;y++)$("iceClimateCompare").add(new Option(label(y),y));
  $("iceClimateCompare").value="2025";
- try{const t=await fetch("harmonized-thickness-profile.json");if(t.ok){const td=await t.json();thickness=new Map(td.rows.filter(r=>r.mode==="all_values"&&r.source==="Copernicus"&&r.thickness).map(r=>[r.date,r.thickness]));for(const o of $("iceClimateMetric").options)o.disabled=false;}}catch{}
+ try{const manifest=await fetch("seaice-thickness-availability.json");const availability=await manifest.json();if(availability.published){const t=await fetch("harmonized-thickness-profile.json");if(!t.ok)throw Error("Tjockleksunderlag saknas trots publiceringsstatus");const td=await t.json();thickness=new Map(td.rows.filter(r=>r.mode==="all_values"&&r.source==="Copernicus"&&r.thickness).map(r=>[r.date,r.thickness]));for(const o of $("iceClimateMetric").options)o.disabled=false;}}catch{}
  $("iceClimateData").textContent=thickness?"Koncentration och tjocklek tillgängliga.":"Koncentration tillgänglig. Tjockleksmåtten aktiveras när PR #125:s underlag publicerats.";
  for(const id of ["iceClimateStart","iceClimateMetric","iceClimateRes","iceClimateCoverage","iceClimateMin","iceClimateCompare"])$(id).addEventListener("input",drawProfile);
  for(const id of ["iceTrendSource","iceTrendStat","iceTrendCoverage","iceTrendWindow","iceTrendLine"])$(id).addEventListener("change",drawTrend);
