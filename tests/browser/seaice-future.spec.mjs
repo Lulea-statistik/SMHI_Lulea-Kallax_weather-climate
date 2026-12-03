@@ -73,3 +73,29 @@ test('historical profile offers future climate windows',async({page})=>{
   await expect(page.locator('#harmPeriod2 option').last()).toHaveText(period(y));
   await expect.poll(()=>page.evaluate(()=>!!window.Chart?.getChart('harmProfile')),{timeout:60000}).toBe(true);
 });
+
+test('sea ice trend text matches plotted regression and filters',async({page})=>{
+ await mainPage(page);
+ const rates=page.locator('#iceTrendRates');
+ for(const source of ['combined','BASIS','Copernicus']){
+  await page.locator('#iceTrendSource').selectOption(source);
+  await page.locator('#iceTrendWindow').selectOption('1,2,3');
+  const expected=await page.evaluate(()=>{
+   const c=window.Chart.getChart('iceTrendMain');
+   return c.data.datasets.filter(d=>d.label.startsWith('Linjär trend – ')).map(d=>{
+    const p=d.data.map((v,i)=>[i,v]).filter(([,v])=>Number.isFinite(v));
+    const rate=(p.at(-1)[1]-p[0][1])/(p.at(-1)[0]-p[0][0])*10;
+    const abs=Math.round(Math.abs(rate)*100)/100;
+    return {name:d.label.slice('Linjär trend – '.length),value:(abs===0?'':rate<0?'−':'+')+abs.toLocaleString('sv-SE',{minimumFractionDigits:2,maximumFractionDigits:2})};
+   });
+  });
+  expect(expected.length).toBeGreaterThan(0);
+  for(const e of expected)await expect(rates).toContainText(e.name+': Från');
+  for(const e of expected)await expect(rates).toContainText(e.value+' procentenheter per 10 år');
+ }
+ const before=await rates.innerText();
+ await page.locator('#iceTrendLine').uncheck();
+ await expect(rates).toHaveText(before.replace(/\s+/g,' '));
+ await page.locator('#iceTrendWindow').selectOption('2,3');
+ await expect(rates).not.toHaveText(before.replace(/\s+/g,' '));
+});
