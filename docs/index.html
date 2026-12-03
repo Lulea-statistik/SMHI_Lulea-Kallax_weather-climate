@@ -61,7 +61,7 @@
 
   <link rel="icon" type="image/x-icon" href="https://lulea-statistik.github.io/BR-brottsstatistik/kommun-favicon.ico?v=2">
 
-  <link rel="stylesheet" href="style.css?v=60">
+  <link rel="stylesheet" href="style.css?v=61">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
@@ -75,6 +75,7 @@
     <img class="brandLogo" src="https://lulea-statistik.github.io/BR-brottsstatistik/lulea-kommun-mark.png?v=3" alt="Luleå kommun">
     <div class="brandText"><h1>Klimat och väder i Luleå kommun</h1><p>Historiska observationer och löpande uppdateringar</p></div>
   </div>
+  <div id="topicMenu" class="topic-menu" role="navigation" aria-label="Ämnesgrupper"></div>
   <div class="topbar-status">
     <div id="globalLoading" class="global-loading is-hidden" aria-live="polite"><span class="loading-spinner" aria-hidden="true"></span><span id="globalLoadingText">Laddar rapport…</span></div>
     <div id="updated" class="updated"></div>
@@ -110,6 +111,7 @@
     <button data-page="data">Metod och datakällor</button>
   </div>
 </nav>
+<nav id="diagramNav" class="diagram-nav" aria-label="Diagram på vald sida" hidden><span class="diagram-nav-label">Diagram</span><div id="diagramLinks" class="diagram-links"></div></nav>
 <main id="main-content" tabindex="-1">
 <p id="supplementStatus" class="source-note" role="status" hidden></p>
   <section id="page-start" class="page active">
@@ -585,5 +587,5 @@
 <script src="sealevel.js?v=2"></script>
 <script src="sealevel-basin.js?v=9"></script>
 <script src="chart-focus.js?v=4"></script>
-<script src="app.js?v=70-snowmap-height"></script>
+<script src="app.js?v=71-diagram-nav"></script>
 <script src="seaice-main-climate.js?v=9"></script></body></html>
