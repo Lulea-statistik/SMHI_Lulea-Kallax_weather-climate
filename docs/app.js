@@ -1984,6 +1984,7 @@ async function initSnowMap(){
   try{
     if(status)status.textContent='Laddar Luleå kommun och snödjupslager…';
     snowMapLeaflet=L.map(mapEl,{zoomControl:true});
+    new ResizeObserver(()=>{if(mapEl.clientWidth&&mapEl.clientHeight)snowMapLeaflet.invalidateSize({pan:false,animate:false});}).observe(mapEl);
     L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
       maxZoom:18,attribution:'&copy; OpenStreetMap contributors'
     }).addTo(snowMapLeaflet);
