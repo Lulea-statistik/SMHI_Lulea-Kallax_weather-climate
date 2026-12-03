@@ -33,6 +33,7 @@ jobs:
           path: audit-output/harmonized-ice/
           if-no-files-found: warn
       - run: |
+          python -c 'import json; d=json.load(open("docs/harmonized-seaice-profile.json")); assert not d["meta"].get("incremental_weekly_observations"), "Historical rebuild blocked: incremental data already published"'
           cp audit-output/harmonized-ice/harmonized-seaice-profile.json docs/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
