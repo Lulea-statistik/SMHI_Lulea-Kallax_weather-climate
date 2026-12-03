@@ -1,0 +1,48 @@
+name: Update harmonized Copernicus concentration
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: smhi-kallax-data-update
+  cancel-in-progress: false
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    env:
+      COPERNICUSMARINE_SERVICE_USERNAME: ${{ secrets.COPERNICUSMARINE_SERVICE_USERNAME }}
+      COPERNICUSMARINE_SERVICE_PASSWORD: ${{ secrets.COPERNICUSMARINE_SERVICE_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt copernicusmarine xarray netCDF4
+      - run: python scripts/test_incremental_copernicus.py
+      - run: python scripts/update_copernicus_concentration.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: copernicus-update-audit
+          path: audit-output/copernicus-incremental/*.json
+          if-no-files-found: warn
+      - run: python scripts/publish_incremental_copernicus.py
+      - name: Commit only validated concentration updates
+        run: |
+          git add docs/harmonized-seaice-profile.json
+          if git diff --cached --quiet; then
+            echo "No new weekly observations."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update harmonized Copernicus concentration"
+          # Fail safely if main moved; do not overwrite or force-push.
+          git push origin HEAD:main
