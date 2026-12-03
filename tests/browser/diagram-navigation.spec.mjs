@@ -8,6 +8,11 @@ test('compact header and chart navigation follow selected page',async({page})=>{
  if(await page.evaluate(()=>innerWidth>1100)){
   const brand=await page.locator('.brand').boundingBox(),menu=await page.locator('#topicMenu').boundingBox();
   expect(menu.x).toBeGreaterThanOrEqual(brand.x+brand.width-2);
+  const first=await page.locator('#topicMenu button').first().boundingBox();
+  expect(Math.abs(first.x-512)).toBeLessThanOrEqual(3);
+  await page.setViewportSize({width:1600,height:900});
+  await expect.poll(async()=>Math.abs((await page.locator('#topicMenu button').first().boundingBox()).x-first.x)).toBeLessThanOrEqual(2);
+  await page.setViewportSize({width:1440,height:900});
   expect(Math.abs(brand.y+brand.height/2-menu.y-menu.height/2)).toBeLessThanOrEqual(3);
  }
  const hash=new URL(page.url()).hash;
