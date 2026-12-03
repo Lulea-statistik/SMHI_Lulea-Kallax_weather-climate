@@ -8,6 +8,13 @@ from update_copernicus_concentration import extend, SOURCE, MODES
 class IncrementalTests(unittest.TestCase):
     def setUp(self):
         self.original=json.loads(SOURCE.read_text())
+        # Freeze the regression fixture at the verified historical baseline.
+        self.original["rows"]=[r for r in self.original["rows"] if r["y"]<=2025]
+        for r in self.original["rows"]:
+            if r["source"]=="Copernicus" and r["observed"]>"2026-05-10":
+                r.update(value=None,observed=None,source=None)
+        self.original["meta"]["copernicus_seasons"]=46
+        self.original["meta"].pop("incremental_weekly_observations",None)
 
     def row(self,result,day,mode="all_values"):
         return next(r for r in result["rows"] if r["date"]==day and r["mode"]==mode)
