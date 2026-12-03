@@ -182,3 +182,4 @@ station_id,station_name,parameter_id,parameter_name,parameter_summary,unit,datet
 162860,Luleå-Kallax Flygplats,8,Snödjup,"momentanvärde, 1 gång/dygn, kl 06",meter,2026-11-27T06:00:00Z,2026-11-27T07:00:00+01:00,1795759200000,,0.26,0.26,G,,latest-months
 162860,Luleå-Kallax Flygplats,8,Snödjup,"momentanvärde, 1 gång/dygn, kl 06",meter,2026-11-30T06:00:00Z,2026-11-30T07:00:00+01:00,1796018400000,,0.25,0.25,G,,latest-months
 162860,Luleå-Kallax Flygplats,8,Snödjup,"momentanvärde, 1 gång/dygn, kl 06",meter,2026-12-01T06:00:00Z,2026-12-01T07:00:00+01:00,1796104800000,,0.26,0.26,G,,latest-months
+162860,Luleå-Kallax Flygplats,8,Snödjup,"momentanvärde, 1 gång/dygn, kl 06",meter,2026-12-02T06:00:00Z,2026-12-02T07:00:00+01:00,1796191200000,,0.25,0.25,G,,latest-months
