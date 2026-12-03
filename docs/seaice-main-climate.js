@@ -70,6 +70,9 @@ function drawTrend(){
  const observedCopernicus=rows.filter(r=>r.source==="Copernicus"&&Number.isInteger(r.y)&&valid(r.value));
  if(!observedCopernicus.length)throw Error("Copernicusobservationer saknas");
  latestTrendSeason=Math.max(...observedCopernicus.map(r=>r.y));
+ const slider=$("iceClimateStart");
+ slider.max=String(latestTrendSeason-29);
+ slider.value=slider.max;
  $("iceTrendHeading").textContent="Istäcke i Luleå Kommun 1960-"+(latestTrendSeason+1);
  $("iceClimateData").textContent="Areaviktad iskoncentration (%).";
  for(const id of ["iceClimateMin","iceClimateStart"])$(id).addEventListener("input",drawProfile);
