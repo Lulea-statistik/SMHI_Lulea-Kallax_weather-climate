@@ -3113,12 +3113,53 @@ function restoreClimateLink(link,page){
  if(page!=='seaice'&&valid('month',p.get('month')))el('month').value=p.get('month');
  for(const id of climateExtraFilters[page]||[]){const e=el(id),v=p.get(id);if(!e||v===null||id==='month')continue;if(e.tagName==='SELECT'){if([...e.options].some(o=>o.value===v))e.value=v;}else if(['range','number'].includes(e.type)&&v.trim()!==''&&Number.isFinite(Number(v))){const n=Number(v),min=e.min===''?-Infinity:Number(e.min),max=e.max===''?Infinity:Number(e.max);if(n>=min&&n<=max){e.value=v;if(id==='temp2Start')temp2Start=Math.round(Number(e.value)-14.5);}}}
 }
+
+function setupDiagramNavigation(){
+ const nav=el('diagramNav'),links=el('diagramLinks');
+ let signature='',scheduled=false;
+ function refresh(){
+  scheduled=false;
+  const page=document.querySelector('.page.active');
+  const cards=page?[...page.querySelectorAll('.chart-card')].filter(c=>c.querySelector('h2')&&c.querySelector('canvas,.seaice-map,.compass')&&c.getClientRects().length):[];
+  const items=cards.map(c=>{
+    const target=c.querySelector('canvas[id],.seaice-map[id],.compass[id]');
+    const heading=c.querySelector('h2');
+    if(!c.id)c.id='diagram-'+(target?.id||heading.id||page.id+'-'+Array.from(page.querySelectorAll('.chart-card')).indexOf(c));
+    return {id:c.id,title:heading.textContent.trim()};
+  });
+  const next=JSON.stringify(items);
+  if(next===signature)return;
+  signature=next;links.replaceChildren();
+  nav.hidden=!items.length;
+  for(const item of items){
+    const link=document.createElement('a');
+    link.href='#'+item.id;
+    link.textContent=item.title;
+    link.addEventListener('click',e=>{
+      e.preventDefault();
+      const card=el(item.id);
+      if(!card)return;
+      const rect=card.getBoundingClientRect();
+      const sticky= getComputedStyle(nav).position==='sticky'?nav.offsetHeight:0;
+      const middle=sticky+(window.innerHeight-sticky)/2;
+      window.scrollTo({top:window.scrollY+rect.top+rect.height/2-middle,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    });
+    links.append(link);
+  }
+ }
+ function schedule(){if(!scheduled){scheduled=true;requestAnimationFrame(refresh);}}
+ // Watch page activation, conditional cards and dynamically updated chart headings.
+ new MutationObserver(schedule).observe(el('main-content'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['class','style','hidden']});
+ window.addEventListener('resize',schedule);
+ refresh();
+}
+
 function setupClimateNavigation(){
- const nav=el('tabs'),groups=[...nav.querySelectorAll('.nav-group')],bar=document.createElement('div');bar.className='topic-menu';bar.setAttribute('aria-label','Ämnesgrupper');
+ const nav=el('tabs'),groups=[...nav.querySelectorAll('.nav-group')],bar=el('topicMenu');
  const buttons=groups.map((g,i)=>{const b=document.createElement('button');b.type='button';b.textContent=g.querySelector('.nav-group-label').textContent;g.id='topic-group-'+i;b.setAttribute('aria-controls',g.id);b.addEventListener('click',()=>{if(!g.contains(nav.querySelector('button.active')))g.querySelector('button[data-page]')?.click();});bar.append(b);return b;});
- nav.before(bar);
  function update(){const active=nav.querySelector('button.active');groups.forEach((g,i)=>{const current=g.contains(active);g.hidden=!current;buttons[i].setAttribute('aria-expanded',String(current));});}
  new MutationObserver(update).observe(nav,{subtree:true,attributes:true,attributeFilter:['class']});update();
+ setupDiagramNavigation();
  function openLink(){const link=parseClimateLink(location.hash);const target=[...nav.querySelectorAll('button[data-page]')].find(b=>b.dataset.page===link.page)||nav.querySelector('[data-page="start"]');pendingClimateLink=link;target.click();}
  window.addEventListener('hashchange',openLink);
  document.addEventListener('change',e=>{if(['yearFrom','yearTo','rangeFrom','rangeTo','month',...Object.values(climateStations),...Object.values(climateExtraFilters).flat()].includes(e.target.id))writeClimateLink();});
