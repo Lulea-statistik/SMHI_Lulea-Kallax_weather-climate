@@ -1,6 +1,6 @@
 // Independent water-level view: no changes to weather dashboards.
 (() => {
-let data=null, figures={};
+let data=null, figures={}, loading=false;
 const $=id=>document.getElementById(id);
 const fmt=n=>Number(n).toLocaleString('sv-SE',{maximumFractionDigits:1});
 function plot(id,labels,sets){if(figures[id])figures[id].destroy();figures[id]=new Chart($(id),{type:'line',data:{labels,datasets:sets.map(s=>({pointRadius:0,borderWidth:2,tension:0.1,spanGaps:false,...s}))},options:{responsive:true,maintainAspectRatio:false,interaction:{mode:'index',intersect:false},plugins:{legend:{display:sets.length>1}},scales:{x:{ticks:{maxTicksLimit:13}},y:{title:{display:true,text:'cm (RH 2000)'}}}}});}
@@ -22,7 +22,8 @@ function render(){
  $('seaLevelStats').textContent='Godkända observationer: '+fmt(subset.reduce((s,r)=>s+r.count,0))+' · Högsta: '+(subset.length?fmt(Math.max(...subset.map(r=>r.max_cm)))+' cm':'–')+' · Lägsta: '+(subset.length?fmt(Math.min(...subset.map(r=>r.min_cm)))+' cm':'–');
 }
 async function init(){
- if(data||!$('seaLevelHistory'))return;
+ if(data||loading||!$('seaLevelHistory'))return;
+ loading=true;
  const status=$('seaLevelStatus');
  try{
  const response=await fetch('sealevel/stromoren.json',{cache:'no-store'});
@@ -39,11 +40,13 @@ async function init(){
  $('seaLevelResolution').addEventListener('change',render);
  status.textContent='Strömören · '+data.coverage.first.slice(0,10)+' – '+data.coverage.last.slice(0,10)+' · RH 2000 · cm · UTC · kvalitetskod G. Före juli 2019 var observationerna inte kvalitetssäkrade på motsvarande sätt.';
  render();
- }catch(error){status.textContent='Diagram kan ännu inte visas: '+error.message;}
+ }catch(error){data=null;status.textContent='Diagram kan ännu inte visas: '+error.message;}finally{loading=false;}
 }
 document.addEventListener('DOMContentLoaded',()=>{
- const tab=document.querySelector('#tabs button[data-page="sealevel"]');
- if(tab)tab.addEventListener('click',()=>setTimeout(init,50));
- if(document.querySelector('#page-sealevel.active'))init();
+ const page=$('page-sealevel');
+ if(!page)return;
+ const activate=()=>{if(page.classList.contains('active'))init();};
+ new MutationObserver(activate).observe(page,{attributes:true,attributeFilter:['class']});
+ activate();
 });
 })();
