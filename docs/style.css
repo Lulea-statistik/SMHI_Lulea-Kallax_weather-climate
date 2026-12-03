@@ -317,14 +317,14 @@ body{font-family:var(--font-body);line-height:1.5}
 .map-focus-dialog .seaice-map-card>.chart-focus-button{display:none}
 
 /* Compact branding and topic navigation, with a separate in-page chart index. */
-.topbar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:center;padding:10px 22px}
+.topbar{display:grid;grid-template-columns: minmax(0,470px) minmax(0,1fr);gap:4px 20px;align-items:center;padding:10px 22px}
 .topbar .brand{gap:12px}
 .topbar .brandLogo{height:44px}
 .topbar h1{font-size:clamp(17px,1.5vw,24px);line-height:1.2}
 .topbar p{font-size:12px;line-height:1.3}
-.topbar .topic-menu{padding:0;justify-content:flex-end;align-items:center;min-width:0}
+.topbar .topic-menu{padding:0;justify-content:flex-start;align-items:center;min-width:0}
 .topbar .topic-menu button{padding:9px 12px;font-size:13px}
-.topbar .topbar-status{grid-column:1/-1;justify-self:end;margin:0;min-width:0;flex-wrap:wrap;font-size:11px}
+.topbar .topbar-status{grid-column:2;justify-self:start;margin:0;min-width:0;flex-wrap:wrap;font-size:11px}
 .topbar .updated{font-size:11px}
 .topbar .global-loading.is-hidden{display:none}
 .topbar .topbar-status:has(.global-loading.is-hidden):has(.updated:empty){display:none}
@@ -338,7 +338,7 @@ body{font-family:var(--font-body);line-height:1.5}
 @media(max-width:1100px){
  .topbar{grid-template-columns:minmax(0,1fr);gap:8px;padding:10px 14px}
  .topbar .topic-menu{justify-content:flex-start}
- .topbar .topbar-status{justify-self:start}
+ .topbar .topbar-status{grid-column:1;justify-self:start}
 }
 @media(max-width:760px){
  .diagram-nav{padding:8px 12px;position:static;align-items:flex-start}
