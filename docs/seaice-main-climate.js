@@ -55,12 +55,18 @@ function drawTrend(){
  const sets=[dataset("BASIS",values.map((v,i)=>years[i]<1980?v:null),"#568b79"),dataset("Copernicus",values.map((v,i)=>years[i]>=1980?v:null),"#245987")];
  const trendGroups=[["BASIS",y=>y<1980],["Copernicus",y=>y>=1980]];
  if(source==="combined"&&years.some((y,i)=>y<1980&&valid(values[i]))&&years.some((y,i)=>y>=1980&&valid(values[i])))trendGroups.push(["BASIS + Copernicus",()=>true]);
- if($("iceTrendLine").checked)for(const [name,condition] of trendGroups){
+ const summaries=[];
+ for(const [name,condition] of trendGroups){
  const pts=years.map((y,i)=>[y,values[i]]).filter(([y,v])=>condition(y)&&valid(v));
- if(pts.length<10)continue;
+ if(!pts.length)continue;
+ if(pts.length<10){summaries.push(name+": För få giltiga issäsonger för linjär trend ("+pts.length+"; minst 10 krävs).");continue;}
  const x=mean(pts.map(p=>p[0])),z=mean(pts.map(p=>p[1])),s=pts.reduce((a,p)=>a+(p[0]-x)*(p[1]-z),0)/pts.reduce((a,p)=>a+(p[0]-x)**2,0);
- sets.push(dataset("Linjär trend – "+name,years.map(y=>y>=pts[0][0]&&y<=pts.at(-1)[0]?z+s*(y-x):null),"#ff6384",{borderDash:name==="BASIS + Copernicus"?[]:[6,4],borderWidth:name==="BASIS + Copernicus"?3:2,pointRadius:0}));
+ const rate=s*10, rounded=Math.round(Math.abs(rate)*100)/100;
+ const formatted=(rounded===0?"":rate<0?"−":"+")+rounded.toLocaleString("sv-SE",{minimumFractionDigits:2,maximumFractionDigits:2});
+ summaries.push(name+": Från "+label(pts[0][0])+" till "+label(pts.at(-1)[0])+": "+formatted+" procentenheter per 10 år (historisk linjär trend; "+pts.length+" observationer)."+(pts.length<30?" Kort serie – tolka försiktigt.":""));
+ if($("iceTrendLine").checked)sets.push(dataset("Linjär trend – "+name,years.map(y=>y>=pts[0][0]&&y<=pts.at(-1)[0]?z+s*(y-x):null),"#ff6384",{borderDash:name==="BASIS + Copernicus"?[]:[6,4],borderWidth:name==="BASIS + Copernicus"?3:2,pointRadius:0}));
  }
+ $("iceTrendRates").replaceChildren(...(summaries.length?summaries:["Inga giltiga issäsonger för trendberäkning."]).map(line=>{const p=document.createElement("p");p.textContent=line;return p;}));
  trend?.destroy();trend=new Chart($("iceTrendMain"),config(years.map(label),sets,"%",null));
  $("iceTrendStatus").textContent=values.filter(valid).length+" giltiga issäsonger. Luckan 1979/80 och övrigt bortfall visas utan interpolering.";
 }
