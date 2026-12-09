@@ -5,28 +5,28 @@ Parameternamn;Enhet
 Havsvattenstånd;cm
 
 Datum Tid (UTC);Havsvattenstånd;Kvalitet;Mätdjup (m);;Tidsutsnitt
-2026-12-07 15:00:00;31.9;G;0;;Tidsperiod (fr.o.m.) = 2016-09-15 06:00:00 (UTC)
-2026-12-07 16:00:00;30.7;G;0;;Tidsperiod (t.o.m.) = 2026-12-08 16:00:00 (UTC)
-2026-12-07 17:00:00;28.2;G;0;;
-2026-12-07 18:00:00;29.2;G;0;;Höjdsystem: RH2000
-2026-12-07 19:00:00;30.3;G;0;;
-2026-12-07 20:00:00;28.5;G;0;;Kvalitetskontroll:
-2026-12-07 21:00:00;26.0;G;0;;Data före 2019-07-01 är ej kvalitetskontrollerad och felaktiga värden kan förekomma.
-2026-12-07 22:00:00;19.5;G;0;;Efter detta datum har data genomgått en automatisk kvalitetskontroll.
-2026-12-07 23:00:00;17.6;G;0;;
-2026-12-08 00:00:00;13.7;G;0;;Kvalitetskoderna:
-2026-12-08 01:00:00;8.6;G;0;;Grön (G) = Kontrollerade och godkända värden.
-2026-12-08 02:00:00;9.3;G;0;;Gul (Y) = Misstänkta eller aggregerade värden. Grovt kontrollerade arkivdata och okontrollerade realtidsdata (senaste 2 tim).
-2026-12-08 03:00:00;2.3;G;0;;Orange (O) = Okontrollerade värden.
-2026-12-08 04:00:00;-2.9;G;0;;
-2026-12-08 05:00:00;-1.5;G;0;;Orsaker till saknade data:
-2026-12-08 06:00:00;-7.7;G;0;;  stationen eller givaren har varit ur funktion.
-2026-12-08 07:00:00;-11.7;G;0;;  kvalitetskontrollerna har felmarkerat data (röd kvalitetskod). Efterföljande manuell granskning godkänner, rättar eller underkänner data.
-2026-12-08 08:00:00;-13.7;G;0
-2026-12-08 09:00:00;-18.8;G;0
-2026-12-08 10:00:00;-21.8;G;0
-2026-12-08 11:00:00;-22.1;G;0
-2026-12-08 12:00:00;-24.1;G;0
-2026-12-08 13:00:00;-28.0;G;0
-2026-12-08 14:00:00;-28.3;G;0
-2026-12-08 15:00:00;-28.8;G;0
+2026-12-08 17:00:00;-35.7;G;0;;Tidsperiod (fr.o.m.) = 2016-09-15 06:00:00 (UTC)
+2026-12-08 18:00:00;-38.5;G;0;;Tidsperiod (t.o.m.) = 2026-12-09 18:00:00 (UTC)
+2026-12-08 19:00:00;-36.7;G;0;;
+2026-12-08 20:00:00;-36.6;G;0;;Höjdsystem: RH2000
+2026-12-08 21:00:00;-38.0;G;0;;
+2026-12-08 22:00:00;-37.2;G;0;;Kvalitetskontroll:
+2026-12-08 23:00:00;-38.7;G;0;;Data före 2019-07-01 är ej kvalitetskontrollerad och felaktiga värden kan förekomma.
+2026-12-09 00:00:00;-38.5;G;0;;Efter detta datum har data genomgått en automatisk kvalitetskontroll.
+2026-12-09 01:00:00;-37.1;G;0;;
+2026-12-09 02:00:00;-37.5;G;0;;Kvalitetskoderna:
+2026-12-09 03:00:00;-35.6;G;0;;Grön (G) = Kontrollerade och godkända värden.
+2026-12-09 04:00:00;-33.9;G;0;;Gul (Y) = Misstänkta eller aggregerade värden. Grovt kontrollerade arkivdata och okontrollerade realtidsdata (senaste 2 tim).
+2026-12-09 05:00:00;-32.4;G;0;;Orange (O) = Okontrollerade värden.
+2026-12-09 06:00:00;-29.5;G;0;;
+2026-12-09 07:00:00;-26.7;G;0;;Orsaker till saknade data:
+2026-12-09 08:00:00;-24.1;G;0;;  stationen eller givaren har varit ur funktion.
+2026-12-09 09:00:00;-20.1;G;0;;  kvalitetskontrollerna har felmarkerat data (röd kvalitetskod). Efterföljande manuell granskning godkänner, rättar eller underkänner data.
+2026-12-09 10:00:00;-17.5;G;0
+2026-12-09 11:00:00;-11.8;G;0
+2026-12-09 12:00:00;-6.4;G;0
+2026-12-09 13:00:00;-2.7;G;0
+2026-12-09 14:00:00;1.6;G;0
+2026-12-09 15:00:00;5.2;G;0
+2026-12-09 16:00:00;9.0;G;0
+2026-12-09 17:00:00;14.4;G;0
