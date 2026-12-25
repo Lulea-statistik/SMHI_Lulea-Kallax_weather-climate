@@ -4,12 +4,12 @@
   "parameter": 6,
   "reference": "RH 2000",
   "unit": "cm",
-  "retrieved_utc": "2026-12-24T12:37:21.870991+00:00",
+  "retrieved_utc": "2026-12-25T12:23:15.911392+00:00",
   "sources": {
     "latest-day": {
       "url": "https://opendata-download-ocobs.smhi.se/api/version/1.0/parameter/6/station/35183/period/latest-day/data.csv",
       "file": "latest-day.csv",
-      "bytes": 1732
+      "bytes": 1725
     }
   },
   "mode": "update"
