@@ -362,3 +362,4 @@ station_id,station_name,parameter_id,parameter_name,parameter_summary,unit,datet
 162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,2026-12-27T06:00:01Z,2026-12-27T07:00:01+01:00,1798351201000,1798437600000,4.7,4.7,G,2026-12-27,latest-months
 162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,2026-12-28T06:00:01Z,2026-12-28T07:00:01+01:00,1798437601000,1798524000000,0.0,0.0,G,2026-12-28,latest-months
 162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,2026-12-29T06:00:01Z,2026-12-29T07:00:01+01:00,1798524001000,1798610400000,0.0,0.0,G,2026-12-29,latest-months
+162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,2026-12-30T06:00:01Z,2026-12-30T07:00:01+01:00,1798610401000,1798696800000,0.2,0.2,G,2026-12-30,latest-months
