@@ -358,9 +358,9 @@ station_id,station_name,parameter_id,parameter_name,parameter_summary,unit,datet
 162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,1974-12-23T06:00:01Z,1974-12-23T07:00:01+01:00,157010401000,157096800000,0.0,0.0,Y,,corrected-archive-csv
 162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,1974-12-24T06:00:01Z,1974-12-24T07:00:01+01:00,157096801000,157183200000,0.0,0.0,Y,,corrected-archive-csv
 162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,1974-12-25T06:00:01Z,1974-12-25T07:00:01+01:00,157183201000,157269600000,4.9,4.9,Y,,corrected-archive-csv
-162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,1974-12-26T06:00:01Z,1974-12-26T07:00:01+01:00,157269601000,157356000000,2.3,2.3,Y,,corrected-archive-csv
-162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,1974-12-27T06:00:01Z,1974-12-27T07:00:01+01:00,157356001000,157442400000,2.1,2.1,Y,,corrected-archive-csv
-162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,1974-12-28T06:00:01Z,1974-12-28T07:00:01+01:00,157442401000,157528800000,0.0,0.0,Y,,corrected-archive-csv
-162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,1974-12-29T06:00:01Z,1974-12-29T07:00:01+01:00,157528801000,157615200000,0.0,0.0,Y,,corrected-archive-csv
-162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,1974-12-30T06:00:01Z,1974-12-30T07:00:01+01:00,157615201000,157701600000,0.0,0.0,Y,,corrected-archive-csv
-162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,1974-12-31T06:00:01Z,1974-12-31T07:00:01+01:00,157701601000,157788000000,3.2,3.2,Y,,corrected-archive-csv
+162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,1974-12-26T06:00:01Z,1974-12-26T07:00:01+01:00,157269601000,157356000000,2.3,2.3,G,,corrected-archive-csv
+162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,1974-12-27T06:00:01Z,1974-12-27T07:00:01+01:00,157356001000,157442400000,2.1,2.1,G,,corrected-archive-csv
+162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,1974-12-28T06:00:01Z,1974-12-28T07:00:01+01:00,157442401000,157528800000,0.0,0.0,G,,corrected-archive-csv
+162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,1974-12-29T06:00:01Z,1974-12-29T07:00:01+01:00,157528801000,157615200000,0.0,0.0,G,,corrected-archive-csv
+162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,1974-12-30T06:00:01Z,1974-12-30T07:00:01+01:00,157615201000,157701600000,0.0,0.0,G,,corrected-archive-csv
+162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,1974-12-31T06:00:01Z,1974-12-31T07:00:01+01:00,157701601000,157788000000,3.2,3.2,G,,corrected-archive-csv
