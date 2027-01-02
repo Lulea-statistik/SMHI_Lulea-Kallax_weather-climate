@@ -1,0 +1,2 @@
+station_id,station_name,parameter_id,parameter_name,parameter_summary,unit,datetime_utc,datetime_local,from_ms,to_ms,value,value_numeric,quality,reference,source_period
+162860,Luleå-Kallax Flygplats,5,Nederbördsmängd,"summa 1 dygn, 1 gång/dygn, kl 06",millimeter,2027-01-01T06:00:01Z,2027-01-01T07:00:01+01:00,1798783201000,1798869600000,3.3,3.3,G,2027-01-01,latest-months
